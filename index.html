@@ -4,9 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mai Nguyen — Portfolio</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nunito:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Geist+Mono:wght@400..800&family=Nunito:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/home.css">
 </head>
@@ -28,70 +31,9 @@
 
     <section class="section" aria-labelledby="case-studies">
       <h2 class="section__title" id="case-studies">Case Studies</h2>
-      <div class="row">
-        <a class="card" href="#">
-          <div class="card__image">
-            <img class="card__stamp" src="assets/stamp.png" alt="" width="72" height="72">
-          </div>
-          <div class="card__body">
-            <div class="card__text">
-              <h3 class="card__title">Title</h3>
-              <p class="card__desc">Description</p>
-            </div>
-            <ul class="tags">
-              <li class="tag">Tag Name</li>
-              <li class="tag">Tag Name</li>
-            </ul>
-          </div>
-        </a>
-        <a class="card" href="#">
-          <div class="card__image">
-            <img class="card__stamp" src="assets/stamp.png" alt="" width="72" height="72">
-          </div>
-          <div class="card__body">
-            <div class="card__text">
-              <h3 class="card__title">Title</h3>
-              <p class="card__desc">Description</p>
-            </div>
-            <ul class="tags">
-              <li class="tag">Tag Name</li>
-              <li class="tag">Tag Name</li>
-            </ul>
-          </div>
-        </a>
-      </div>
-      <div class="row">
-        <a class="card" href="#">
-          <div class="card__image">
-            <img class="card__stamp" src="assets/stamp.png" alt="" width="72" height="72">
-          </div>
-          <div class="card__body">
-            <div class="card__text">
-              <h3 class="card__title">Title</h3>
-              <p class="card__desc">Description</p>
-            </div>
-            <ul class="tags">
-              <li class="tag">Tag Name</li>
-              <li class="tag">Tag Name</li>
-            </ul>
-          </div>
-        </a>
-        <a class="card" href="#">
-          <div class="card__image">
-            <img class="card__stamp" src="assets/stamp.png" alt="" width="72" height="72">
-          </div>
-          <div class="card__body">
-            <div class="card__text">
-              <h3 class="card__title">Title</h3>
-              <p class="card__desc">Description</p>
-            </div>
-            <ul class="tags">
-              <li class="tag">Tag Name</li>
-              <li class="tag">Tag Name</li>
-            </ul>
-          </div>
-        </a>
-      </div>
+      <!-- Cards are built from case-studies/index.js — don't add them here.
+           To add a case study, see case-studies/README.md -->
+      <div class="cards" id="case-study-cards"></div>
     </section>
 
     <section class="section" aria-labelledby="other-adventures">
@@ -118,5 +60,7 @@
 
 <footer id="site-footer"></footer>
 <script src="js/layout.js" data-root="./" data-page="work"></script>
+<script src="js/stamp.js"></script>
+<script src="js/home.js"></script>
 </body>
 </html>

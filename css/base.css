@@ -23,6 +23,7 @@
   --content: 1280px;
   --gutter: 16px;
   --nav-h: 65px;
+  --footer-gap: 200px;   /* space between every page's content and the footer */
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,6 +32,10 @@ a { color: inherit; text-decoration: none; }
 ul { list-style: none; }
 
 html {
+  /* Stop the "bounce" past the edges of the page (Mac trackpads, phones) —
+     up/down and side to side — which showed blank strips around the page.
+     Scrolling stops at the footer and the page can't be dragged sideways. */
+  overscroll-behavior: none;
   /* Paper texture: 2880×7500 tile built from the Figma "bg" render, mirrored
      on both axes so it repeats with no seams. It is never scaled — it stays
      at its native size and keeps going for the whole length of the page.
@@ -43,6 +48,8 @@ html {
 }
 
 body {
+  overscroll-behavior: none;
+  overflow-x: clip;   /* nothing can widen the page past the screen */
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
@@ -56,7 +63,7 @@ body {
 
 /* The page's own content grows so the footer always sits at the bottom,
    even on short pages. */
-.site-main { flex: 1 0 auto; width: 100%; }
+.site-main { flex: 1 0 auto; width: 100%; padding-bottom: var(--footer-gap); }
 
 /* Centred 1280 content column for page sections */
 .container {
@@ -93,16 +100,60 @@ body {
   position: absolute;
   top: 20px;
   left: 4px;
-  right: 4px;
   height: 2px;
-  transform: translateX(calc(-100% - 8px));
   background: currentColor;
   border-radius: 2px;
-  transition: transform 0.35s cubic-bezier(.3,.7,.2,1);
+}
+
+/* ---------------------------------------------------------
+   Underline motion — shared by .nav-item (nav, footer, case-study
+   section list), .back-home and .cs-back.
+   Rebuilt frame by frame from the reference recording: the line grows
+   out from the left and shrinks back to it in a few held frames
+   (~1/60 s each) instead of gliding, so it feels hand-made, not smooth.
+     in  (≈83ms): short pause → round dot → ~60% → full
+     out (≈100ms): 75% → 47% → 27% → round dot (2 frames) → gone
+   --ul is how much of the line is drawn (0–1). The step pattern lives in
+   the linear() easings below; each "value a b" pair holds that value
+   from a to b, which gives the choppy look.
+   --------------------------------------------------------- */
+@property --ul {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+:root {
+  --ul-in-time: 83ms;
+  --ul-in: linear(0 0% 39%, 0.01 39% 59%, 0.6 59% 79%, 1 79% 100%);
+  --ul-out-time: 100ms;
+  /* progress toward 0, so 0.25 = line at 75% */
+  --ul-out: linear(0.25 0% 16%, 0.53 16% 32.5%, 0.73 32.5% 49%, 0.99 49% 82%, 1 82% 100%);
+}
+.nav-item::after,
+.back-home::after,
+.cs-back::after {
+  --ul: 0;
+  right: auto;
+  transform: none;
+  /* never narrower than a round 2px dot while it's showing */
+  width: max(2px, calc((100% - 8px) * var(--ul)));
+  opacity: clamp(0, calc(var(--ul) * 1000), 1);
+  transition: --ul var(--ul-out-time) var(--ul-out);
 }
 .nav-item:hover::after,
 .nav-item:focus-visible::after,
-.nav-item[aria-current="page"]::after { transform: translateX(0); }
+.nav-item[aria-current="page"]::after,
+.nav-item[aria-current="true"]::after,
+.back-home:hover::after,
+.back-home:focus-visible::after,
+.cs-back:hover::after,
+.cs-back:focus-visible::after {
+  --ul: 1;
+  transition: --ul var(--ul-in-time) var(--ul-in);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-item::after, .back-home::after, .cs-back::after { transition: none !important; }
+}
 .nav-item:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
 /* ---------------------------------------------------------

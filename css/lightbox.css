@@ -1,0 +1,173 @@
+/* =========================================================
+   Image lightbox (js/lightbox.js)
+   Click a case-study image to open it full screen, then zoom
+   and drag around. Used on case-study.html.
+   ========================================================= */
+
+/* ---------- images on the page ---------- */
+.is-zoomable { position: relative; }
+.is-zoomable img { cursor: zoom-in; }
+.is-zoomable img:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+/* small magnifier badge so people know they can open it */
+.is-zoomable::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 18px;
+  background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23222C1D' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l5 5M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E") center / 20px no-repeat;
+  box-shadow: 0 2px 6px rgba(34, 44, 29, 0.18);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+.is-zoomable:hover::after,
+.is-zoomable:focus-within::after { opacity: 1; }
+@media (hover: none) { .is-zoomable::after { opacity: 0.9; width: 32px; height: 32px; background-size: 18px; } }
+
+/* ---------- the viewer ---------- */
+html.lb-open { overflow: hidden; }
+
+.lb {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(24, 31, 20, 0.97);
+  color: var(--bg);
+  font-family: var(--font-body);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.lb::backdrop { background: transparent; }
+.lb[open] { animation: lb-in 0.14s ease-out; }
+@keyframes lb-in { from { opacity: 0; } }
+
+.lb__stage {
+  position: absolute;
+  inset: 0;
+  touch-action: none;           /* we handle pinch and drag ourselves */
+  cursor: zoom-out;             /* clicking the dark area closes */
+}
+.lb__img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  max-width: none;
+  transform-origin: center;
+  user-select: none;
+  -webkit-user-drag: none;
+  cursor: zoom-in;
+  background: var(--bg);
+  border-radius: 4px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  will-change: transform;
+}
+.lb.is-zoomed .lb__img { cursor: grab; }
+.lb.is-dragging .lb__img { cursor: grabbing; }
+.lb.is-animating .lb__img { transition: transform 0.2s ease; }
+.lb.is-loading .lb__img { opacity: 0; }
+
+/* buttons */
+.lb button {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  cursor: pointer;
+}
+.lb button:focus-visible { outline: 2px solid var(--bg); outline-offset: 3px; }
+.lb button:disabled { opacity: 0.35; cursor: default; }
+.lb__round {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease;
+}
+.lb__round:not(:disabled):hover { transform: scale(1.06); }
+.lb__round svg { width: 20px; height: 20px; display: block; }
+.lb__close { top: 20px; right: 20px; }
+.lb__prev, .lb__next { top: 50%; margin-top: -22px; }
+.lb__prev { left: 20px; }
+.lb__next { right: 20px; }
+.lb__next svg { transform: scaleX(-1); }
+
+/* bottom bar: count, caption, zoom controls */
+.lb__bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0 84px;
+  pointer-events: none;
+}
+.lb__caption {
+  max-width: 880px;
+  font-size: 16px;
+  line-height: 1.35;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+.lb__caption:empty { display: none; }
+/* get the caption out of the way while looking at details */
+.lb__caption { transition: opacity 0.15s ease; }
+.lb.is-zoomed .lb__caption { opacity: 0; }
+.lb__bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 18px;
+  background: var(--bg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  pointer-events: auto;
+}
+.lb__bar button {
+  height: 32px;
+  min-width: 32px;
+  padding: 0 8px;
+  border-radius: 14px;
+  font-size: 16px;
+  display: grid;
+  place-items: center;
+}
+.lb__bar button:not(:disabled):hover { background: var(--shadow); }
+.lb__bar svg { width: 18px; height: 18px; display: block; }
+.lb__level { min-width: 64px !important; font-variant-numeric: tabular-nums; }
+.lb__count {
+  font-size: 14px;
+  padding: 0 6px 0 4px;
+  color: var(--text);
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
+.lb__count:empty { display: none; }
+
+@media (max-width: 600px) {
+  .lb__close { top: 12px; right: 12px; }
+  .lb__prev, .lb__next { top: auto; bottom: 18px; margin-top: 0; width: 40px; height: 40px; }
+  .lb__prev { left: 12px; }
+  .lb__next { right: 12px; }
+  .lb__bottom { padding: 0 60px; bottom: 18px; }
+  .lb__caption { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb[open], .lb.is-animating .lb__img, .lb__round { animation: none; transition: none; }
+}

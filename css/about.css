@@ -13,14 +13,13 @@
   white-space: nowrap;
 }
 
-/* content_about_sections — Figma puts the footer at y=2256 */
+/* content_about_sections — the 200px gap to the footer comes from base.css */
 .about {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 36px;
-  padding: 200px 0 100px;
-  min-height: 2256px;
+  padding: 200px 0 0;
 }
 
 /* ---------- button_back_home ---------- */
@@ -40,21 +39,16 @@
 }
 .back-home img { width: 20px; height: 20px; flex-shrink: 0; }
 .back-home span { width: 98px; }
-/* underline parked off-left, slides in on hover (as in Figma) */
+/* underline — its hover motion is shared, in base.css ("Underline motion") */
 .back-home::after {
   content: "";
   position: absolute;
   top: 24px;
   left: 4px;
-  right: 4px;
   height: 2px;
   background: var(--text);
   border-radius: 2px;
-  transform: translateX(calc(-100% - 8px));
-  transition: transform 0.35s cubic-bezier(.3,.7,.2,1);
 }
-.back-home:hover::after,
-.back-home:focus-visible::after { transform: translateX(0); }
 .back-home:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
 /* ---------- section_intro ---------- */
@@ -113,7 +107,6 @@
   display: flex;
   align-items: flex-start;
   gap: 48px;
-  height: 810px;
   padding-top: 32px;   /* Figma also has 48px right padding, but the kit runs past it to the column edge */
 }
 .stamp-area.is-holding,

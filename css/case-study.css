@@ -14,7 +14,7 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* content_case_study */
-.cs { padding: 100px 0; }
+.cs { padding: 100px 0 0; }   /* bottom gap to the footer comes from base.css */
 
 /* ---------- main_solution_display (hero) ---------- */
 .cs-hero {
@@ -31,7 +31,7 @@ html { scroll-behavior: smooth; }
   display: flex;
   flex-direction: column;
   gap: 48px;
-  padding: 64px var(--cs-side);
+  padding: 64px var(--cs-side) 0;
 }
 
 /* case_verticalnav — sits in the left margin and stays in view while scrolling */
@@ -68,21 +68,16 @@ html { scroll-behavior: smooth; }
   white-space: nowrap;
 }
 .cs-back img { width: 20px; height: 20px; flex-shrink: 0; }
-/* Hand-drawn underline parked off-left, slides in on hover (as in Figma) */
+/* underline — its hover motion is shared, in base.css ("Underline motion") */
 .cs-back::after {
   content: "";
   position: absolute;
   top: 24px;
   left: 4px;
-  right: 4px;
   height: 2px;
   background: var(--text);
   border-radius: 2px;
-  transform: translateX(calc(-100% - 8px));
-  transition: transform 0.35s cubic-bezier(.3,.7,.2,1);
 }
-.cs-back:hover::after,
-.cs-back:focus-visible::after { transform: translateX(0); }
 .cs-back:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
 /* nav_case_study — built from the sections in content.js */
@@ -98,7 +93,7 @@ html { scroll-behavior: smooth; }
   align-items: flex-start;
   gap: 12px;
 }
-.cs-toc .nav-item[aria-current="true"]::after { transform: translateX(0); }
+/* the current section's underline uses the shared motion in base.css */
 
 /* ---------- sections ---------- */
 .cs-section {
@@ -181,7 +176,7 @@ html { scroll-behavior: smooth; }
 .cs-gallery { display: grid; grid-template-columns: repeat(var(--cols, 2), 1fr); gap: 16px; }
 
 /* Message shown when a case study can't be found */
-.cs-missing { padding: 200px 0 120px; text-align: center; display: flex; flex-direction: column; gap: 16px; align-items: center; }
+.cs-missing { padding: 200px 0 0; text-align: center; display: flex; flex-direction: column; gap: 16px; align-items: center; }
 .cs-missing h1 { font-family: var(--font-display); font-size: 48px; font-weight: 700; }
 
 /* ---------- Responsive ---------- */
@@ -190,12 +185,12 @@ html { scroll-behavior: smooth; }
 }
 @media (max-width: 960px) {
   .cs-hero { height: auto; aspect-ratio: 1280 / 605; }
-  .cs-body { padding: 32px 0 48px; max-width: 880px; margin: 0 auto; }
+  .cs-body { padding: 32px 0 0; max-width: 880px; margin: 0 auto; }
   .cs-aside { position: static; width: auto; padding: 0; }
   .cs-toc { display: none; }
 }
 @media (max-width: 600px) {
-  .cs { padding: 88px 0 64px; }
+  .cs { padding: 88px 0 0; }
   .cs-title { font-size: 28px; }
   .cs-meta { flex-direction: column; }
   .cs-meta__item { width: auto; }

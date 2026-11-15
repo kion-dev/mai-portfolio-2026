@@ -3,7 +3,7 @@
    Turns a case-studies/<name>/content.js file into the page.
 
    case-study.html?p=my-project  →  loads case-studies/my-project/content.js
-   (no ?p= shows the example in case-studies/_example)
+   (no ?p= shows the blank starter in case-studies/_template)
 
    Works from disk (file://) and when hosted, no build step.
    ========================================================= */
@@ -12,7 +12,7 @@
 
   var FOLDER = "case-studies/";
   var mount = document.getElementById("case-study");
-  var slug = new URLSearchParams(location.search).get("p") || "_example";
+  var slug = new URLSearchParams(location.search).get("p") || "_template";
 
   if (!/^[\w-]+$/.test(slug)) return missing();
 
@@ -107,6 +107,28 @@
       "</div>";
   }
 
+  // A section's content. Text, a title or images written straight on the
+  // section (without blocks: [...]) count as its first block, so they still show.
+  var SECTION_KEYS = ["nav", "heading", "id", "accent", "hidden", "blocks", "block",
+    "title", "text", "image", "images", "alt", "caption", "height"];
+  var BLOCK_KEYS = ["title", "text", "image", "images", "alt", "caption", "height"];
+
+  function sectionBlocks(sec) {
+    var list = sec.blocks || sec.block || [];
+    if (!Array.isArray(list)) list = [list];
+    var direct = {}, has = false;
+    BLOCK_KEYS.forEach(function (k) {
+      if (sec[k] != null && sec[k] !== "") { direct[k] = sec[k]; has = true; }
+    });
+    Object.keys(sec).forEach(function (k) {
+      if (SECTION_KEYS.indexOf(k) < 0) {
+        console.warn('Case study: section "' + (sec.nav || sec.heading) + '" has "' + k +
+          '", which isn\'t a setting the page knows. Check the spelling.');
+      }
+    });
+    return (has ? [direct] : []).concat(list.filter(Boolean));
+  }
+
   /* ---------------- render ---------------- */
 
   function render(d) {
@@ -117,17 +139,25 @@
       m.content = d.description;
     }
 
-    var used = {};
-    var sections = (d.sections || []).map(function (sec) {
-      var id = slugify(sec.id || sec.nav || sec.heading);
+    // Sections: hidden: true skips one (keeps it as a draft);
+    // nav: false keeps it on the page but out of the side list.
+    var used = { overview: true };
+    var sections = (d.sections || []).filter(function (sec) {
+      return sec && !sec.hidden;
+    }).map(function (sec) {
+      var id = slugify(sec.id || (typeof sec.nav === "string" && sec.nav) || sec.heading);
       while (used[id]) id += "-2";
       used[id] = true;
       return { id: id, data: sec };
     });
 
-    var toc = [{ id: "overview", label: "Overview" }].concat(sections.map(function (s) {
-      return { id: s.id, label: s.data.nav || s.data.heading };
-    }));
+    // Side list = Overview (unless overviewNav: false) + every section that wants a link
+    var toc = [];
+    if (d.overviewNav !== false) toc.push({ id: "overview", label: d.overviewNav || "Overview" });
+    sections.forEach(function (s) {
+      var label = s.data.nav === false ? "" : (s.data.nav || s.data.heading);
+      if (label) toc.push({ id: s.id, label: label });
+    });
 
     var hero = d.hero
       ? '<div class="cs-hero">' + (d.hero.image ? '<img src="' + esc(src(d.hero.image)) + '" alt="' + esc(d.hero.alt) + '">' : "") + "</div>"
@@ -151,10 +181,11 @@
 
     var body = sections.map(function (s) {
       var sec = s.data;
+      var heading = sec.heading === false ? "" : (sec.heading || (typeof sec.nav === "string" ? sec.nav : ""));
       return '<section class="cs-section' + (sec.accent === "bright" ? " cs-section--bright" : "") +
-        '" id="' + s.id + '" aria-labelledby="' + s.id + '-h">' +
-        '<h2 class="cs-section__heading" id="' + s.id + '-h">' + inline(sec.heading || sec.nav) + "</h2>" +
-        (sec.blocks || []).map(block).join("") +
+        '" id="' + s.id + '"' + (heading ? ' aria-labelledby="' + s.id + '-h"' : "") + ">" +
+        (heading ? '<h2 class="cs-section__heading" id="' + s.id + '-h">' + inline(heading) + "</h2>" : "") +
+        sectionBlocks(sec).map(block).join("") +
         "</section>";
     }).join("");
 
@@ -164,11 +195,11 @@
           '<img src="assets/arrow-back.svg" alt="" width="20" height="20">' +
           "<span>" + esc(d.backLabel || "Back to home") + "</span>" +
         "</a>" +
-        '<nav class="cs-toc" aria-label="On this page"><ul>' +
+        (toc.length ? '<nav class="cs-toc" aria-label="On this page"><ul>' +
           toc.map(function (t) {
             return '<li><a class="nav-item" href="#' + t.id + '">' + inline(t.label) + "</a></li>";
           }).join("") +
-        "</ul></nav>" +
+        "</ul></nav>" : "") +
       "</div></aside>";
 
     mount.innerHTML = hero + '<div class="cs-body">' + aside + overview + body + "</div>";
