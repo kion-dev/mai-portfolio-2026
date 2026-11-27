@@ -31,8 +31,15 @@
       <section class="about-intro">
         <p class="about-intro__subhead">Hey there, I’m Mai!</p>
         <h1 class="about-intro__title">I design personalized experiences, make bomb coffee and collect lots of sentimental merch.</h1>
-        <p class="about-intro__desc">Based in Waterloo, ON. I’ve always been drawn to complex concepts and translating it in a way that makes the most sense through visuals! (duh)</p>
+        <p class="about-intro__desc">Based in Waterloo, ON. I’ve always been drawn to complex concepts and translating it into easy to understand visuals! I’m currently wrapping up my last year of GBDA @uwaterloo and seeking Spring 2027 opportunities!</p>
       </section>
+
+      <!-- collage (image_about_adventure_rei, image_about_me, image_about_reiIRL) -->
+      <div class="about-collage" aria-hidden="true">
+        <img class="about-collage__adventure" src="assets/about/adventure.webp" alt="" width="509" height="625">
+        <img class="about-collage__photo" src="assets/about/photo-mai.webp" alt="" width="427" height="374">
+        <img class="about-collage__plush" src="assets/about/plush.webp" alt="" width="208" height="277">
+      </div>
 
       <!-- section_design_philosophy -->
       <section class="about-section">
@@ -49,7 +56,7 @@
       <section class="about-section">
         <h2 class="about-section__label">Experiences + Communities</h2>
         <ul class="exp-list">
-          <li class="exp"><span class="exp__org">CredLaunch</span><span class="exp__role">Lead Product Design</span></li>
+          <li class="exp"><span class="exp__org">CredLaunch</span><span class="exp__role">Lead Product Designer</span></li>
           <li class="exp"><span class="exp__org">Digital Extremes</span><span class="exp__role">Merchandise Coordinator</span></li>
           <li class="exp"><span class="exp__org">DesignAtWaterloo</span><span class="exp__role">Design Member</span></li>
           <li class="exp"><span class="exp__org">TechNova</span><span class="exp__role">Design Lead</span></li>
@@ -63,24 +70,48 @@
 
         <div class="stamp-area" id="playground">
 
-          <!-- paper -->
+          <!-- paper: three stacked sheets; the front one carries the drawing -->
           <div class="paper-wrap">
             <div class="paper" id="paper">
-              <img class="paper__stack" src="assets/about/paper-stack.png" alt="" width="546" height="746">
-              <div class="paper__draw" id="paper-draw" tabindex="0" role="button"
-                   aria-label="Paper. Pick up an inked block, then click here to stamp. Enter stamps at a random spot.">
-                <img class="paper__postage" id="paper-postage" src="assets/about/stamp-dandelion.png" alt="Dandelion postage stamp" width="100" height="143">
-                <div class="paper__marks" id="marks"></div>
-              </div>
-              <div class="paper__write">
-                <label class="visually-hidden" for="message">Your message</label>
-                <textarea id="message" placeholder="WRITE ME A MESSAGE..." maxlength="600" spellcheck="true"></textarea>
+              <div class="sheet" data-slot="2"></div>
+              <div class="sheet" data-slot="1"></div>
+              <div class="sheet" data-slot="0">
+                <div class="sheet__content" id="sheet-content">
+                  <div class="paper__draw" id="paper-draw" tabindex="0" role="button"
+                       aria-label="Paper. Pick up an inked block or a paint colour, then click or drag here. With a block, Enter stamps at a random spot.">
+                    <img class="paper__postage" id="paper-postage" src="assets/about/stamp-dandelion.png" alt="Dandelion postage stamp" width="100" height="143">
+                    <canvas class="paper__ink" id="ink-canvas" aria-hidden="true"></canvas>
+                  </div>
+                  <div class="paper__write">
+                    <label class="visually-hidden" for="message">Your message</label>
+                    <textarea id="message" placeholder="WRITE ME A MESSAGE..." maxlength="600" spellcheck="true"></textarea>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
           <!-- stamp kit -->
           <div class="kit">
+            <div class="kit__blocks">
+              <div class="ink-row">
+                <p class="ink-row__label" id="stamp-hint" aria-live="polite">Pick up a block</p>
+                <button class="ink" id="ink" aria-label="Ink pad"><img src="assets/about/ink-pad.png" alt="" width="148" height="149"></button>
+              </div>
+              <div class="blocks" aria-label="Stamp blocks">
+                <button class="block" data-block="1" aria-pressed="false" aria-label="Sun block"><img src="assets/about/block-1.png" alt="" width="134" height="143"></button>
+                <button class="block" data-block="2" aria-pressed="false" aria-label="Leaf block"><img src="assets/about/block-2.png" alt="" width="134" height="143"></button>
+                <button class="block" data-block="3" aria-pressed="false" aria-label="Flower block"><img src="assets/about/block-3.png" alt="" width="134" height="143"></button>
+                <button class="block" data-block="4" aria-pressed="false" aria-label="Sparkle block"><img src="assets/about/block-4.png" alt="" width="134" height="143"></button>
+              </div>
+            </div>
+
+            <div class="paints" role="group" aria-label="Draw on the paper">
+              <button class="paint paint--dark" data-tool="paint-dark" aria-pressed="false" aria-label="Draw in dark green"></button>
+              <button class="paint paint--green" data-tool="paint-green" aria-pressed="false" aria-label="Draw in light green"></button>
+              <button class="paint paint--erase" data-tool="erase" aria-pressed="false" aria-label="Eraser"><img src="assets/about/eraser.svg" alt="" width="36" height="36"></button>
+            </div>
+
             <div class="postage" role="radiogroup" aria-label="Choose a postage stamp">
               <button class="postage__btn is-selected" role="radio" aria-checked="true" data-stamp="dandelion" aria-label="Dandelion">
                 <img src="assets/about/stamp-dandelion.png" alt="" width="120" height="171">
@@ -94,18 +125,6 @@
               <button class="postage__btn" role="radio" aria-checked="false" data-stamp="tulip" aria-label="Tulips">
                 <img src="assets/about/stamp-tulip.png" alt="" width="100" height="142">
               </button>
-            </div>
-
-            <div class="blocks" aria-label="Stamp blocks">
-              <button class="block" data-block="1" aria-pressed="false" aria-label="Sun block"><img src="assets/about/block-1.png" alt="" width="134" height="143"></button>
-              <button class="block" data-block="2" aria-pressed="false" aria-label="Leaf block"><img src="assets/about/block-2.png" alt="" width="134" height="143"></button>
-              <button class="block" data-block="3" aria-pressed="false" aria-label="Flower block"><img src="assets/about/block-3.png" alt="" width="134" height="143"></button>
-              <button class="block" data-block="4" aria-pressed="false" aria-label="Sparkle block"><img src="assets/about/block-4.png" alt="" width="134" height="143"></button>
-            </div>
-
-            <div class="ink-row">
-              <p class="ink-row__label" id="stamp-hint" aria-live="polite">Pick up a block</p>
-              <button class="ink" id="ink" aria-label="Ink pad"><img src="assets/about/ink-pad.png" alt="" width="148" height="149"></button>
             </div>
 
             <div class="toolbar">

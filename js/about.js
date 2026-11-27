@@ -1,28 +1,34 @@
 /* =========================================================
-   Stamp playground on the About page (about.html)
+   Stamp & draw playground on the About page (about.html)
    1. Pick a postage stamp → it's stuck in the paper's corner.
-   2. Pick up a wooden block, dab it on the ink pad,
-      then click the paper to stamp. Ink runs out after a few prints.
-   3. Undo / Wash Off / New Sheet. Write a message underneath.
-   The sheet is remembered in this browser (localStorage) only —
-   messages aren't sent anywhere.
+   2. Pick up a wooden block, dab it on the ink pad, then click the
+      paper to stamp. Ink runs out after a few prints.
+   3. Or pick a paint (dark / light green) and drag on the paper to
+      draw; the eraser rubs out drawing and stamps alike.
+   4. Undo / Wash Off / New Sheet. New Sheet pulls the front page out
+      of the pile and tucks it under the back, revealing a fresh one.
+   Write a message underneath. The sheet is remembered in this browser
+   (localStorage) only — messages aren't sent anywhere.
    ========================================================= */
 (function () {
   "use strict";
 
   var INK_PER_DIP = 5;
   var STORE_KEY = "folio-about-sheet";
-  var ROT = -1 * Math.PI / 180;            // paper__draw is rotated -1deg
+  var DRAW_ROT = -1 * Math.PI / 180;       // the drawing area sits at -1° on screen
+  var PAINT = { "paint-dark": "#222c1d", "paint-green": "#acd160" };
+  var PAINT_WIDTH = 4.5;
+  var ERASE_WIDTH = 24;
+  var STAMP_INK = "#3e7d1e";
   var POSTAGE = {
     dandelion: { src: "assets/about/stamp-dandelion.png", label: "Dandelion postage stamp" },
     mai:       { src: "assets/about/stamp-mai.png",       label: "Mai shrub postage stamp" },
     sunflower: { src: "assets/about/stamp-sunflower.png", label: "Sunflower postage stamp" },
     tulip:     { src: "assets/about/stamp-tulip.png",     label: "Tulips postage stamp" }
   };
-  // ink impression size for each block's character (from the Figma blocks)
-  var MARKS = { 1: [95, 96], 2: [63, 93], 3: [99, 93], 4: [98, 94] };
-  // The impression shapes are inlined (also saved as assets/about/mark-N.png):
-  // browsers block CSS masks loaded from files when a page is opened from disk.
+  // ink impression size for each block's character, sized to the paper
+  var MARKS = { 1: [87.8, 88.7], 2: [58.2, 85.9], 3: [91.5, 85.9], 4: [90.6, 86.9] };
+  // impression shapes (also saved as assets/about/mark-N.png)
   var MARK_SRC = {
     1: "data:image/png;base64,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",
     2: "data:image/png;base64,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",
@@ -34,30 +40,120 @@
     holding: "Now dab it on the ink",
     inked: "Stamp it on the paper!",
     dry: "Out of ink! Dab again",
-    noInk: "Ink it up first!"
+    noInk: "Ink it up first!",
+    paint: "Draw on the paper",
+    erase: "Rub out anything"
   };
 
   var $ = function (s) { return document.querySelector(s); };
   var area = $("#playground"), paper = $("#paper"), wrap = $(".paper-wrap");
-  var draw = $("#paper-draw"), marksEl = $("#marks"), postageImg = $("#paper-postage");
+  var content = $("#sheet-content"), draw = $("#paper-draw"), postageImg = $("#paper-postage");
+  var canvas = $("#ink-canvas"), ctx = canvas.getContext("2d");
   var hint = $("#stamp-hint"), ink = $("#ink"), ghost = $("#ghost"), ghostImg = ghost.querySelector("img");
   var message = $("#message");
   var undoBtn = $("#undo"), washBtn = $("#wash"), newBtn = $("#new-sheet");
+  var paintBtns = Array.prototype.slice.call(document.querySelectorAll(".paint"));
 
-  var state = { postage: "dandelion", marks: [], message: "" };
-  var held = null;   // block number being held
+  // ops: what's on the sheet, in order.
+  //   { t: "s", n, x, y, r, o }          a stamp
+  //   { t: "p", c, w, pts: [x,y,…] }      a paint stroke
+  //   { t: "e", w, pts: [x,y,…] }         an eraser stroke
+  var state = { v: 2, postage: "dandelion", ops: [], message: "" };
+  var held = null;     // block number being held
+  var tool = null;     // "paint-dark" | "paint-green" | "erase" | null
   var inkLeft = 0;
   var scale = 1;
+  var busy = false;    // a sheet is being swapped
 
   // ---------- persistence (this browser only) ----------
   function save() {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable */ }
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* full or unavailable */ }
   }
   function load() {
     try {
       var s = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
-      if (s && POSTAGE[s.postage] && Array.isArray(s.marks)) state = s;
+      if (!s || !POSTAGE[s.postage]) return;
+      if (Array.isArray(s.ops)) { state = s; return; }
+      if (Array.isArray(s.marks)) {   // older version: stamps only, on a larger paper
+        state.postage = s.postage;
+        state.message = s.message || "";
+        state.ops = s.marks.map(function (m) {
+          return { t: "s", n: m.n, x: m.x * 0.924, y: m.y * 0.924, r: m.r, o: m.o };
+        });
+      }
     } catch (e) { /* ignore */ }
+  }
+
+  // ---------- ink canvas ----------
+  var W = 427.87, H = 413.35, dpr = 1;
+  function sizeCanvas() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2) * Math.max(scale, 0.5);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    render();
+  }
+
+  // stamp shapes, tinted green once each
+  var tinted = {};
+  Object.keys(MARK_SRC).forEach(function (n) {
+    var im = new Image();
+    im.onload = function () {
+      var c = document.createElement("canvas");
+      c.width = im.naturalWidth; c.height = im.naturalHeight;
+      var x = c.getContext("2d");
+      x.drawImage(im, 0, 0);
+      x.globalCompositeOperation = "source-in";
+      x.fillStyle = STAMP_INK;
+      x.fillRect(0, 0, c.width, c.height);
+      tinted[n] = c;
+      render();
+    };
+    im.src = MARK_SRC[n];
+  });
+
+  function drawStamp(m) {
+    var img = tinted[m.n]; if (!img) return;
+    var size = MARKS[m.n];
+    ctx.save();
+    ctx.globalAlpha = m.o;
+    ctx.translate(m.x, m.y);
+    ctx.rotate(m.r * Math.PI / 180);
+    ctx.drawImage(img, -size[0] / 2, -size[1] / 2, size[0], size[1]);
+    ctx.restore();
+  }
+  function strokeStyle(op) {
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.lineWidth = op.w;
+    if (op.t === "e") { ctx.globalCompositeOperation = "destination-out"; ctx.strokeStyle = "#000"; }
+    else { ctx.globalCompositeOperation = "source-over"; ctx.strokeStyle = op.c; ctx.fillStyle = op.c; }
+  }
+  // draw part of a stroke, from point index `from` to the end
+  function drawStroke(op, from) {
+    var p = op.pts;
+    ctx.save();
+    strokeStyle(op);
+    if (p.length === 2) {           // a single dot
+      ctx.beginPath();
+      ctx.arc(p[0], p[1], op.w / 2, 0, Math.PI * 2);
+      if (op.t === "e") ctx.fillStyle = "#000";
+      ctx.fill();
+    } else {
+      ctx.beginPath();
+      var i = Math.max(2, from || 2);
+      ctx.moveTo(p[i - 2], p[i - 1]);
+      for (; i < p.length; i += 2) ctx.lineTo(p[i], p[i + 1]);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function render() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    state.ops.forEach(function (op) {
+      if (op.t === "s") drawStamp(op); else drawStroke(op, 0);
+    });
   }
 
   // ---------- postage stamps ----------
@@ -70,9 +166,10 @@
     });
     postageImg.src = POSTAGE[name].src;
     postageImg.alt = POSTAGE[name].label;
-    if (animate) {
-      postageImg.classList.remove("is-new"); void postageImg.offsetWidth; postageImg.classList.add("is-new");
-    }
+    if (animate) popPostage();
+  }
+  function popPostage() {
+    postageImg.classList.remove("is-new"); void postageImg.offsetWidth; postageImg.classList.add("is-new");
   }
   document.querySelectorAll(".postage__btn").forEach(function (b) {
     b.addEventListener("click", function () { setPostage(b.dataset.stamp, true); save(); });
@@ -87,10 +184,24 @@
     setPostage(next.dataset.stamp, true); next.focus(); save();
   });
 
-  // ---------- holding a block ----------
+  // ---------- tools: blocks, paints, eraser ----------
   function setHint(key) { hint.textContent = HINTS[key]; }
 
+  function setTool(t) {
+    tool = t;
+    paintBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.tool === t ? "true" : "false"); });
+    draw.classList.toggle("is-paint-dark", t === "paint-dark");
+    draw.classList.toggle("is-paint-green", t === "paint-green");
+    draw.classList.toggle("is-erase", t === "erase");
+    if (t) { if (held) putDown(true); setHint(t === "erase" ? "erase" : "paint"); }
+    else if (!held) setHint("idle");
+  }
+  paintBtns.forEach(function (b) {
+    b.addEventListener("click", function () { setTool(tool === b.dataset.tool ? null : b.dataset.tool); });
+  });
+
   function pickUp(n) {
+    if (tool) setTool(null);
     held = n; inkLeft = 0;
     document.querySelectorAll(".block").forEach(function (b) {
       b.setAttribute("aria-pressed", b.dataset.block === String(n) ? "true" : "false");
@@ -101,12 +212,12 @@
     area.classList.add("is-holding");
     setHint("holding");
   }
-  function putDown() {
+  function putDown(quiet) {
     held = null; inkLeft = 0;
     document.querySelectorAll(".block").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
     ghost.classList.remove("is-visible", "is-inked");
     area.classList.remove("is-holding");
-    setHint("idle");
+    if (!quiet) setHint("idle");
   }
   document.querySelectorAll(".block").forEach(function (b) {
     b.addEventListener("click", function (e) {
@@ -114,21 +225,19 @@
       if (held === n) putDown(); else { pickUp(n); moveGhost(e.clientX, e.clientY, e.detail === 0); }
     });
   });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && held) putDown(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (held) putDown(); else if (tool) setTool(null);
+  });
 
   function moveGhost(x, y, fromKeyboard) {
     if (fromKeyboard || (!x && !y)) {
       var r = draw.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2;
     }
-    // hold the block so its face is centred just above the pointer
-    ghost.style.transform = "translate(" + (x - 62) + "px," + (y - 96) + "px)";
+    ghost.style.transform = "translate(" + (x - 43) + "px," + (y - 67) + "px)";
   }
   // The floating block is for mouse/pen. On touch the picked block just stays highlighted.
-  var touch = false;
-  function setPointer(e) {
-    touch = e.pointerType === "touch";
-    ghost.style.display = touch ? "none" : "";
-  }
+  function setPointer(e) { ghost.style.display = e.pointerType === "touch" ? "none" : ""; }
   document.addEventListener("pointerdown", setPointer, true);
   document.addEventListener("pointermove", function (e) {
     setPointer(e);
@@ -136,7 +245,7 @@
   });
 
   ink.addEventListener("click", function () {
-    if (!held) { setHint("idle"); flash(hint); return; }
+    if (!held) { if (tool) setTool(null); setHint("idle"); flash(hint); return; }
     inkLeft = INK_PER_DIP;
     ghost.classList.add("is-inked");
     ink.classList.remove("is-dabbing"); void ink.offsetWidth; ink.classList.add("is-dabbing");
@@ -150,90 +259,184 @@
     setTimeout(function () { ghost.classList.remove("is-pressing"); }, 120);
   }
 
-  // ---------- stamping ----------
-  // screen point → coordinates inside the (rotated, possibly scaled) draw area
+  // screen point → coordinates inside the turned (and maybe scaled) drawing area
   function toLocal(cx, cy) {
     var r = draw.getBoundingClientRect();
     var mx = r.left + r.width / 2, my = r.top + r.height / 2;
     var dx = (cx - mx) / scale, dy = (cy - my) / scale;
-    var c = Math.cos(-ROT), s = Math.sin(-ROT);
-    return { x: dx * c - dy * s + draw.offsetWidth / 2, y: dx * s + dy * c + draw.offsetHeight / 2 };
+    var c = Math.cos(-DRAW_ROT), s = Math.sin(-DRAW_ROT);
+    return { x: dx * c - dy * s + W / 2, y: dx * s + dy * c + H / 2 };
   }
-
-  function renderMark(m) {
-    var size = MARKS[m.n];
-    var el = document.createElement("span");
-    el.className = "mark";
-    var url = 'url("' + MARK_SRC[m.n] + '")';
-    el.style.webkitMaskImage = url; el.style.maskImage = url;
-    el.style.width = size[0] + "px"; el.style.height = size[1] + "px";
-    el.style.left = (m.x - size[0] / 2) + "px"; el.style.top = (m.y - size[1] / 2) + "px";
-    el.style.setProperty("--rot", "rotate(" + m.r + "deg)");
-    el.style.transform = "rotate(" + m.r + "deg)";
-    el.style.opacity = m.o;
-    marksEl.appendChild(el);
-    return el;
-  }
+  function r1(v) { return Math.round(v * 10) / 10; }
 
   function stampAt(x, y) {
-    if (!held) return;
     if (inkLeft <= 0) { shake(); setHint("noInk"); return; }
     var m = {
-      n: held,
-      x: Math.round(x * 10) / 10,
-      y: Math.round(y * 10) / 10,
-      r: Math.round((Math.random() * 16 - 8) * 10) / 10,
+      t: "s", n: held, x: r1(x), y: r1(y),
+      r: r1(Math.random() * 16 - 8),
       o: Math.round((0.5 + 0.45 * (inkLeft / INK_PER_DIP)) * 100) / 100
     };
-    state.marks.push(m);
-    renderMark(m);
+    state.ops.push(m);
+    drawStamp(m);
     press();
     inkLeft -= 1;
     if (inkLeft <= 0) { ghost.classList.remove("is-inked"); setHint("dry"); }
     updateTools(); save();
   }
 
+  // drawing / erasing with the pointer
+  var stroke = null, strokeId = null;
   draw.addEventListener("pointerdown", function (e) {
-    if (!held) return;
-    e.preventDefault();
-    var p = toLocal(e.clientX, e.clientY);
-    stampAt(p.x, p.y);
-  });
-  draw.addEventListener("keydown", function (e) {
-    if ((e.key === "Enter" || e.key === " ") && held) {
+    if (busy || e.button > 0) return;
+    if (held) {
       e.preventDefault();
-      stampAt(60 + Math.random() * 280, 60 + Math.random() * 320);
+      var p = toLocal(e.clientX, e.clientY);
+      stampAt(p.x, p.y);
+      return;
+    }
+    if (!tool) return;
+    e.preventDefault();
+    draw.setPointerCapture(e.pointerId);
+    strokeId = e.pointerId;
+    var q = toLocal(e.clientX, e.clientY);
+    stroke = tool === "erase"
+      ? { t: "e", w: ERASE_WIDTH, pts: [r1(q.x), r1(q.y)] }
+      : { t: "p", c: PAINT[tool], w: PAINT_WIDTH, pts: [r1(q.x), r1(q.y)] };
+    state.ops.push(stroke);
+    drawStroke(stroke, 0);
+  });
+  draw.addEventListener("pointermove", function (e) {
+    if (!stroke || e.pointerId !== strokeId) return;
+    var evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    if (!evs.length) evs = [e];
+    var from = stroke.pts.length;
+    evs.forEach(function (ev) {
+      var q = toLocal(ev.clientX, ev.clientY);
+      var lx = stroke.pts[stroke.pts.length - 2], ly = stroke.pts[stroke.pts.length - 1];
+      if (Math.abs(q.x - lx) + Math.abs(q.y - ly) < 1) return;   // skip tiny jitters
+      stroke.pts.push(r1(q.x), r1(q.y));
+    });
+    if (stroke.pts.length > from) drawStroke(stroke, from);
+  });
+  function endStroke(e) {
+    if (!stroke || e.pointerId !== strokeId) return;
+    stroke = null; strokeId = null;
+    updateTools(); save();
+  }
+  draw.addEventListener("pointerup", endStroke);
+  draw.addEventListener("pointercancel", endStroke);
+
+  draw.addEventListener("keydown", function (e) {
+    if ((e.key === "Enter" || e.key === " ") && held && !busy) {
+      e.preventDefault();
+      stampAt(60 + Math.random() * 260, 60 + Math.random() * 290);
     }
   });
 
   // ---------- toolbar ----------
   function updateTools() {
-    var none = state.marks.length === 0;
+    var none = state.ops.length === 0;
     undoBtn.disabled = none;
     washBtn.disabled = none;
   }
   undoBtn.addEventListener("click", function () {
-    if (!state.marks.length) return;
-    state.marks.pop();
-    if (marksEl.lastElementChild) marksEl.removeChild(marksEl.lastElementChild);
-    updateTools(); save();
+    if (!state.ops.length || busy) return;
+    state.ops.pop();
+    render(); updateTools(); save();
   });
-  function wash(done) {
-    var els = Array.prototype.slice.call(marksEl.children);
-    els.forEach(function (el) { el.classList.add("is-washing"); });
-    state.marks = [];
-    setTimeout(function () { marksEl.innerHTML = ""; if (done) done(); }, els.length ? 450 : 0);
+  washBtn.addEventListener("click", function () {
+    if (!state.ops.length || busy) return;
+    canvas.classList.add("is-washing");
+    state.ops = [];
     updateTools(); save();
+    setTimeout(function () { render(); canvas.classList.remove("is-washing"); }, 460);
+  });
+
+  // ---------- New Sheet: shuffle the front page to the back ----------
+  // Slots match css/about.css ([data-slot] rules).
+  var SLOT = [
+    "translate(-12.9px, -1.7px) rotate(-1.34deg)",
+    "translate(0px, 0px) rotate(-1.25deg)",
+    "translate(0px, 0px) rotate(-0.1deg)"
+  ];
+  var SHADOW = "4.62px 3.7px 12.29px 2.77px rgba(0,0,0,0.25)";
+  var LIFTED = "10px 14px 26px 4px rgba(0,0,0,0.22)";
+  var DUR = 1150;
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function sheetIn(slot) { return paper.querySelector('.sheet[data-slot="' + slot + '"]'); }
+
+  function clearSheet() {
+    state.ops = []; state.message = ""; message.value = "";
+    render(); updateTools(); save();
   }
-  washBtn.addEventListener("click", function () { wash(); });
-  newBtn.addEventListener("click", function () {
-    paper.classList.remove("is-swapping"); void paper.offsetWidth; paper.classList.add("is-swapping");
-    setTimeout(function () {
-      marksEl.innerHTML = ""; state.marks = []; message.value = ""; state.message = "";
-      updateTools(); save();
-    }, 270);
-    setTimeout(function () { paper.classList.remove("is-swapping"); }, 650);
-  });
+
+  function newSheet() {
+    if (busy) return;
+    var front = sheetIn(0), mid = sheetIn(1), back = sheetIn(2);
+    if (reduced || !front.animate) {
+      front.dataset.slot = "2"; mid.dataset.slot = "0"; back.dataset.slot = "1";
+      mid.appendChild(content); clearSheet(); popPostage();
+      return;
+    }
+    busy = true;
+    if (held) putDown();
+    wrap.classList.add("is-shuffling");
+
+    // a still copy of the old page rides along with the sheet that leaves
+    var copy = content.cloneNode(true);
+    copy.removeAttribute("id");
+    copy.querySelectorAll("[id]").forEach(function (el) { el.removeAttribute("id"); });
+    copy.querySelectorAll("[tabindex]").forEach(function (el) { el.removeAttribute("tabindex"); });
+    var copyCanvas = copy.querySelector("canvas");
+    copyCanvas.width = canvas.width; copyCanvas.height = canvas.height;
+    copyCanvas.getContext("2d").drawImage(canvas, 0, 0);
+    var ta = copy.querySelector("textarea");
+    ta.value = message.value; ta.disabled = true; ta.tabIndex = -1;
+    front.appendChild(copy);
+
+    // the real page waits, blank, on the sheet underneath
+    content.classList.add("is-hidden");
+    mid.appendChild(content);
+    clearSheet();
+
+    var ease = "cubic-bezier(.45,.05,.25,1)";
+    // 1) the front page is picked up, pulled out to the right, then slid under the pile
+    var a1 = front.animate([
+      { offset: 0,    transform: SLOT[0], zIndex: 3, boxShadow: SHADOW, easing: "cubic-bezier(.3,0,.3,1)" },
+      { offset: 0.1,  transform: "translate(-16px, -9px) rotate(-1.9deg) scale(1.012)", zIndex: 3, boxShadow: LIFTED, easing: ease },
+      { offset: 0.47, transform: "translate(536px, 26px) rotate(4.6deg) scale(1.018)", zIndex: 3, boxShadow: LIFTED, easing: "linear" },
+      { offset: 0.5,  transform: "translate(544px, 30px) rotate(4.9deg) scale(1)", zIndex: 0, boxShadow: SHADOW, easing: "cubic-bezier(.35,0,.15,1)" },
+      { offset: 1,    transform: SLOT[2], zIndex: 0, boxShadow: SHADOW }
+    ], { duration: DUR });
+    // 2) the middle page settles forward into the front spot
+    var a2 = mid.animate([
+      { offset: 0,    transform: SLOT[1], easing: "linear" },
+      { offset: 0.3,  transform: SLOT[1], easing: "cubic-bezier(.3,.1,.2,1)" },
+      { offset: 0.7,  transform: "translate(-14.2px, -2.6px) rotate(-1.42deg)", easing: "cubic-bezier(.4,0,.4,1)" },
+      { offset: 0.8,  transform: SLOT[0] },
+      { offset: 1,    transform: SLOT[0] }
+    ], { duration: DUR });
+    // 3) the back page shuffles up to the middle
+    var a3 = back.animate([
+      { offset: 0,    transform: SLOT[2], easing: "linear" },
+      { offset: 0.36, transform: SLOT[2], easing: "cubic-bezier(.3,.1,.2,1)" },
+      { offset: 0.82, transform: SLOT[1] },
+      { offset: 1,    transform: SLOT[1] }
+    ], { duration: DUR });
+
+    // the fresh page gets its postage stamp once it's on top
+    setTimeout(function () { content.classList.remove("is-hidden"); popPostage(); }, DUR * 0.62);
+
+    a1.onfinish = function () {
+      front.dataset.slot = "2"; mid.dataset.slot = "0"; back.dataset.slot = "1";
+      [a1, a2, a3].forEach(function (a) { a.cancel(); });
+      if (copy.parentNode) copy.parentNode.removeChild(copy);
+      wrap.classList.remove("is-shuffling");
+      busy = false;
+    };
+  }
+  newBtn.addEventListener("click", newSheet);
 
   // ---------- message ----------
   message.addEventListener("input", function () { state.message = message.value; save(); });
@@ -241,18 +444,19 @@
   // ---------- fit the paper on small screens ----------
   function fit() {
     var avail = wrap.parentElement.clientWidth;
-    scale = Math.min(1, avail / 523);
+    var s = Math.min(1, avail / 483.12);
+    if (s !== scale) { scale = s; sizeCanvas(); }
     paper.style.transform = scale < 1 ? "scale(" + scale + ")" : "";
-    wrap.style.width = 523 * scale + "px";
-    wrap.style.height = 709 * scale + "px";
+    wrap.style.width = 483.12 * scale + "px";
+    wrap.style.height = 660 * scale + "px";
   }
   window.addEventListener("resize", fit);
 
   // ---------- start ----------
   load();
   setPostage(state.postage, false);
-  state.marks.forEach(renderMark);
   message.value = state.message || "";
-  updateTools();
+  sizeCanvas();
   fit();
+  updateTools();
 })();

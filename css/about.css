@@ -15,10 +15,11 @@
 
 /* content_about_sections — the 100px gap to the footer comes from base.css */
 .about {
+  position: relative;            /* the collage is placed against this */
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 36px;
+  gap: 24px;
   padding: 200px 0 0;
 }
 
@@ -58,9 +59,28 @@
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 48px;
-  padding-bottom: 8px;
+  line-height: 1.12;
+  padding-bottom: 16px;
 }
-.about-intro__desc { font-size: 16px; padding-bottom: 16px; }
+.about-intro__desc { font-size: 16px; padding-bottom: 4px; }
+
+/* ---------- collage (right of the intro) ----------
+   Painting, polaroid and plush as laid out in Figma: a 532×999 box that
+   starts 84px from the top of the page, 779px from the column's left edge.
+   Children are placed in % so the whole collage can shrink as one. */
+.about-collage {
+  position: absolute;
+  top: 84px;
+  left: 779px;
+  width: min(532px, calc(100% - 748px));   /* the plush hangs 31px past the column, as in Figma */
+  aspect-ratio: 531.93 / 999.2;
+  pointer-events: none;
+  user-select: none;
+}
+.about-collage img { position: absolute; display: block; height: auto; }
+.about-collage__adventure { left: 0.55%; top: 0; width: 95.69%; mix-blend-mode: multiply; }
+.about-collage__photo { left: 0; top: 62.59%; width: 80.16%; }
+.about-collage__plush { left: 60.9%; top: 49.84%; width: 39.1%; }
 
 /* ---------- shared section label (SubHead 2) ---------- */
 .about-section { width: 756px; max-width: 100%; display: flex; flex-direction: column; }
@@ -72,12 +92,11 @@
 }
 
 /* ---------- section_design_philosophy ---------- */
-.about-philosophy__title { font-size: 36px; font-weight: 700; padding-bottom: 16px; }
+.about-philosophy__title { font-size: 36px; font-weight: 700; padding-bottom: 8px; }
 .about-philosophy__desc {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding-bottom: 16px;
+  padding-bottom: 4px;
   font-size: 16px;
 }
 
@@ -107,59 +126,60 @@
   display: flex;
   align-items: flex-start;
   gap: 48px;
-  padding-top: 32px;   /* Figma also has 48px right padding, but the kit runs past it to the column edge */
+  padding-top: 32px;
 }
 .stamp-area.is-holding,
 .stamp-area.is-holding button,
 .stamp-area.is-holding .paper__draw { cursor: none; }
 
-/* paper — the stack image is the Figma render of the three sheets;
-   overlays below use the Figma frame's coordinates */
-.paper-wrap { flex-shrink: 0; width: 523px; height: 709px; }
+/* ---------- paper: three stacked sheets ----------
+   Every sheet is the same 462×647 paper, centred on the same point and
+   turned a little differently; data-slot says where it sits in the pile
+   (0 = front). js/about.js moves sheets between slots for New Sheet. */
+.paper-wrap { position: relative; flex-shrink: 0; width: 483.12px; height: 660px; }
+.paper-wrap.is-shuffling { z-index: 3; }    /* the pulled-out sheet passes over the kit */
 .paper {
   position: relative;
-  width: 523px;
-  height: 709px;
+  width: 483.12px;
+  height: 660px;
   transform-origin: top left;
 }
-.paper__stack {
+.sheet {
   position: absolute;
-  left: -0.8px;
-  top: -15.7px;
-  width: 546px;
-  height: 746px;
-  pointer-events: none;
-  user-select: none;
+  left: 15.7px;
+  top: 4px;
+  width: 462px;
+  height: 646.8px;
+  background: #f6f3ee url("../assets/about/sheet.jpg") center / 100% 100% no-repeat;
+  box-shadow: 4.62px 3.7px 12.29px 2.77px rgba(0, 0, 0, 0.25);
+  will-change: transform;
 }
-.paper.is-swapping .paper__stack,
-.paper.is-swapping .paper__draw,
-.paper.is-swapping .paper__write { animation: sheet-swap 0.6s ease; }
-@keyframes sheet-swap {
-  0%   { transform: translateX(0) rotate(0); opacity: 1; }
-  45%  { transform: translateX(-40px) rotate(-3deg); opacity: 0; }
-  55%  { transform: translateX(30px) rotate(2deg); opacity: 0; }
-  100% { transform: translateX(0) rotate(0); opacity: 1; }
-}
+.sheet[data-slot="0"] { z-index: 3; transform: translate(-12.9px, -1.7px) rotate(-1.34deg); }
+.sheet[data-slot="1"] { z-index: 2; transform: rotate(-1.25deg); }
+.sheet[data-slot="2"] { z-index: 1; transform: rotate(-0.1deg); }
+.sheet__content { position: absolute; inset: 0; }
+.sheet__content.is-hidden { visibility: hidden; }
 
-/* draw_stamp */
+/* draw_stamp — stamps and drawing (turned -1° on the page) */
 .paper__draw {
   position: absolute;
-  left: 21.65px;
-  top: 20.59px;
-  width: 463.06px;
-  height: 447.35px;
+  left: 19.6px;
+  top: 16.76px;
+  width: 427.87px;
+  height: 413.35px;
   background: rgba(235, 234, 230, 0.15);
-  transform: rotate(-1deg);
+  transform: rotate(0.34deg);
   overflow: hidden;
   outline: none;
+  touch-action: none;   /* a finger draws instead of scrolling */
 }
 .paper__draw:focus-visible { box-shadow: inset 0 0 0 2px var(--bright-green); }
 .paper__postage {
   position: absolute;
-  left: 359px;
-  top: 1.79px;
-  width: 100px;
-  height: 143px;
+  left: 331.72px;
+  top: 1.65px;
+  width: 92.62px;
+  height: 132.13px;
   transform: rotate(-1deg);
   pointer-events: none;
   user-select: none;
@@ -169,40 +189,42 @@
   from { transform: rotate(-1deg) scale(1.25); opacity: 0; }
   to   { transform: rotate(-1deg) scale(1); opacity: 1; }
 }
-.paper__marks { position: absolute; inset: 0; pointer-events: none; }
-.mark {
+/* ink layer: stamps, drawing and erasing all live on this canvas */
+.paper__ink {
   position: absolute;
-  background: var(--bright-green);
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  mix-blend-mode: multiply;
-  animation: mark-in 0.18s ease-out;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: multiply;   /* soaks into the paper */
+  pointer-events: none;
 }
-.mark.is-washing { transition: opacity 0.45s ease; opacity: 0 !important; }
-@keyframes mark-in { from { transform: var(--rot) scale(1.12); opacity: 0; } }
+.paper__ink.is-washing { transition: opacity 0.45s ease; opacity: 0; }
+
+/* cursors for the drawing tools */
+.paper__draw.is-paint-dark  { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='4' fill='%23222C1D' stroke='%23F9FAF5' stroke-width='1.5'/%3E%3C/svg%3E") 8 8, crosshair; }
+.paper__draw.is-paint-green { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='4' fill='%23ACD160' stroke='%23222C1D' stroke-width='1.2'/%3E%3C/svg%3E") 8 8, crosshair; }
+.paper__draw.is-erase       { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='14' cy='14' r='12' fill='rgba(249,250,245,0.35)' stroke='%23222C1D' stroke-width='1.5'/%3E%3C/svg%3E") 14 14, cell; }
 
 /* write */
 .paper__write {
   position: absolute;
-  left: 19.62px;
-  top: 477.06px;
-  width: 479px;
-  height: 215.2px;
-  transform: rotate(-1deg);
+  left: 10.3px;
+  top: 438.6px;
+  width: 442.6px;
+  height: 198.85px;
+  transform: rotate(0.34deg);
   overflow: hidden;
 }
 .paper__write textarea {
   width: 100%;
   height: 100%;
-  padding: 14.91px 16px 12px 2.89px;
+  padding: 13.78px 16px 12px 2.67px;
   border: 0;
   background: transparent;
   resize: none;
   outline: none;
   color: var(--text);
-  font: 400 20px/normal var(--font-body);
+  font: 400 18.48px/normal var(--font-body);
 }
 .paper__write textarea::placeholder { color: var(--text); opacity: 0.5; }
 .paper__write:focus-within { box-shadow: inset 0 -2px 0 rgba(62, 125, 30, 0.35); }
@@ -211,7 +233,7 @@
 .kit {
   flex-shrink: 0;
   width: 709px;
-  height: 697px;
+  height: 671px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -227,6 +249,61 @@
   cursor: pointer;
 }
 .kit button:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; border-radius: 4px; }
+
+/* Stamp selection: "Pick up a block" + ink pad, then the four blocks */
+.kit__blocks { display: flex; align-items: flex-start; gap: 47px; }
+.ink-row { display: flex; align-items: center; gap: 24px; }
+.ink-row__label {
+  width: 94px;
+  font-size: 14px;
+  line-height: 1.2;
+  color: #000;
+}
+.ink {
+  position: relative;
+  width: 86.8px;
+  height: 86.8px;
+  flex-shrink: 0;
+}
+/* the ink pad's 5.6px frame sits outside its 86.8 box, so the picture starts a little out */
+.ink img { position: absolute; left: -6.3px; top: -5.6px; width: 103.6px; height: 104.3px; pointer-events: none; }
+.ink.is-dabbing { animation: dab 0.3s ease; }
+@keyframes dab { 50% { transform: scale(0.96); } }
+
+/* wooden blocks (picture includes the drop shadow) */
+.blocks { width: 478.8px; display: flex; align-items: flex-start; justify-content: space-between; }
+.block {
+  position: relative;
+  width: 86.8px;
+  height: 86.8px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.block img { position: absolute; left: 0; top: 0; width: 93.8px; height: 100.1px; pointer-events: none; }
+.block:hover { transform: translateY(-4px); }
+.block[aria-pressed="true"] { opacity: 0.3; transform: none; }
+@media (hover: none) {
+  .block[aria-pressed="true"] { opacity: 1; transform: translateY(-8px) rotate(-4deg); }
+}
+
+/* toolbar_draw_actions — two paints and an eraser */
+.paints { display: flex; align-items: flex-start; gap: 48px; height: 36px; }
+.paint {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.paint--dark { background: var(--text) !important; }
+.paint--green { background: var(--palm) !important; }
+.paint--erase { width: 36px; height: 36px; border-radius: 6px; }
+.paint--erase img { display: block; width: 36px; height: 36px; pointer-events: none; }
+.paint:hover { transform: translateY(-2px); }
+/* chosen tool: a ring around it */
+.paint[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--text); }
+.paint--erase[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--text); background: rgba(172, 209, 96, 0.35) !important; }
 
 /* choice_stamp — postage stamps; the chosen one is larger and tilted */
 .postage { display: flex; align-items: center; gap: 24px; }
@@ -253,41 +330,6 @@
   height: 171px;
   transform: translate(-50%, -50%) rotate(2deg);
 }
-
-/* stamps — wooden blocks (image includes the drop shadow) */
-.blocks { width: 684px; display: flex; align-items: flex-start; justify-content: space-between; }
-.block {
-  position: relative;
-  width: 124px;
-  height: 124px;
-  flex-shrink: 0;
-  transition: transform 0.2s ease, opacity 0.2s ease;
-}
-.block img { position: absolute; left: 0; top: 0; width: 134px; height: 143px; pointer-events: none; }
-.block:hover { transform: translateY(-4px); }
-.block[aria-pressed="true"] { opacity: 0.3; transform: none; }
-@media (hover: none) {
-  .block[aria-pressed="true"] { opacity: 1; transform: translateY(-8px) rotate(-4deg); }
-}
-
-/* choice_stamp — label + ink pad */
-.ink-row { display: flex; align-items: center; gap: 12px; }
-.ink-row__label {
-  width: 250px;
-  font-size: 20px;
-  color: #000;
-  white-space: nowrap;
-}
-.ink {
-  position: relative;
-  width: 124px;
-  height: 124px;
-  flex-shrink: 0;
-}
-/* Figma's 8px border sits outside the 124 box, so the render starts 9/8px out */
-.ink img { position: absolute; left: -9px; top: -8px; width: 148px; height: 149px; pointer-events: none; }
-.ink.is-dabbing { animation: dab 0.3s ease; }
-@keyframes dab { 50% { transform: scale(0.96); } }
 
 /* toolbar_stamp_actions */
 .toolbar { display: flex; align-items: flex-start; gap: 48px; }
@@ -331,16 +373,16 @@
   left: 0;
   top: 0;
   z-index: 200;
-  width: 124px;
-  height: 124px;
+  width: 86.8px;
+  height: 86.8px;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.15s ease;
   will-change: transform;
 }
-.ghost img { width: 134px; height: 143px; transform: rotate(-6deg); transition: transform 0.12s ease, filter 0.2s ease; }
+.ghost img { width: 93.8px; height: 100.1px; transform: rotate(-6deg); transition: transform 0.12s ease, filter 0.2s ease; }
 .ghost.is-visible { opacity: 1; }
-.ghost.is-inked img { filter: drop-shadow(0 6px 0 rgba(62, 125, 30, 0.55)); }
+.ghost.is-inked img { filter: drop-shadow(0 5px 0 rgba(62, 125, 30, 0.55)); }
 .ghost.is-pressing img { transform: rotate(0deg) scale(0.92); }
 .ghost.is-shaking img { animation: shake 0.35s ease; }
 @keyframes shake {
@@ -350,28 +392,31 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .paper.is-swapping *, .mark, .ghost img, .postage__btn img { animation: none !important; transition: none !important; }
+  .ghost img, .postage__btn img, .paper__postage, .paint, .block { animation: none !important; transition: none !important; }
 }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1311px) {
-  .stamp-area { height: auto; flex-wrap: wrap; padding-right: 0; row-gap: 56px; }
+  .stamp-area { flex-wrap: wrap; row-gap: 56px; }
+}
+/* not enough room beside the text: the collage drops below the intro */
+@media (max-width: 1179px) {
+  .about-collage { position: relative; top: auto; left: auto; width: min(532px, 100%); }
 }
 @media (max-width: 900px) {
-  .about { min-height: 0; padding-top: 120px; }
+  .about { padding-top: 120px; }
   .about-intro__title { font-size: 40px; }
   .kit { width: 100%; height: auto; gap: 40px; }
+  .kit__blocks { flex-direction: column; gap: 24px; width: 100%; }
   .postage, .blocks { flex-wrap: wrap; gap: 24px; width: 100%; justify-content: flex-start; }
   .toolbar { flex-wrap: wrap; gap: 16px 24px; }
   .toolbar__slot, .toolbar__slot--undo { width: auto; padding: 0; }
 }
 @media (max-width: 600px) {
   .about-intro__title { font-size: 34px; }
-  .about-philosophy__title { font-size: 28px; }
+  .about-philosophy__title { font-size: 28px; white-space: normal; }
   .about-section__label { white-space: normal; }
   .exp { flex-direction: column; gap: 2px; }
   .exp__role { text-align: left; }
-  .ink-row__label { width: auto; flex: 1; white-space: normal; }
-  .blocks .block { width: 96px; height: 96px; }
-  .blocks .block img { width: 104px; height: 111px; }
+  .blocks { gap: 16px; }
 }

@@ -4,20 +4,31 @@
 
 /* ---------- Hero ---------- */
 .hero {
-  height: 800px;
-  padding: 200px 0 100px;
+  padding: 148px 0 100px;       /* 820px tall at 1440, as in Figma */
   display: flex;
   justify-content: center;
-  overflow: hidden;
 }
 .hero__inner {
-  height: 100%;
+  width: 886px;
   max-width: 100%;   /* lets the 412px intro text wrap on phones instead of being cut off */
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
 }
+/* Illustration (image_intro_state1_rei): starts 20px below the top of the title
+   and runs under the status line. The picture's top and bottom are empty, so it
+   tucks up behind the intro and the status line. Margins are % of the width,
+   so the overlap scales with the picture on small screens. */
+.hero__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: -12.19% 0 -12.75%;    /* -108px and -113px at 886px wide */
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  user-select: none;
+}
+.hero__intro, .hero__status { position: relative; z-index: 1; }
 .hero__intro { display: flex; flex-direction: column; align-items: center; max-width: 100%; }
 .hero__title {
   font-family: var(--font-display);
@@ -187,7 +198,7 @@
   .row { flex-direction: column; gap: 36px; }
   .row .card:not(.card--large) { width: 100%; }
   .card--large .card__image { height: 363px; }
-  .hero { height: auto; min-height: 560px; padding: 140px 0 64px; }
+  .hero { padding: 120px 0 64px; }
   .hero__title { white-space: normal; text-align: center; }
 }
 @media (max-width: 480px) {

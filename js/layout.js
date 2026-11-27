@@ -85,7 +85,7 @@
     "</div>" +
     '<div class="site-footer__art" aria-hidden="true">' +
       '<img class="site-footer__paper" src="' + esc(root) + 'assets/footer-paper.png" alt="" width="1440" height="442">' +
-      '<img class="site-footer__landscape" src="' + esc(root) + 'assets/footer-landscape.png" alt="" width="1440" height="708">' +
+      '<img class="site-footer__landscape" src="' + esc(root) + 'assets/footer-landscape.png" alt="" width="1440" height="759">' +
     "</div>";
 
   var nav = document.getElementById("site-nav");

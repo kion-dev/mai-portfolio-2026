@@ -223,7 +223,7 @@ body {
   left: 50%;
   transform: translateX(-50%);
   width: max(1440px, 100%);
-  padding-top: calc(51 / 1440 * max(1440px, 100vw));
+  /* the landscape image is the full 1440×759 footer, hills and all */
 }
 .site-footer__paper {
   position: absolute;
@@ -288,12 +288,12 @@ body {
   .site-nav__links li { width: auto; }
   .site-footer__text { flex-direction: column; gap: 24px; padding-top: 32px; }
   .site-footer__title { white-space: normal; font-size: 40px; }
-  .site-footer__art { padding-top: 260px; }
+  .site-footer__art { padding-top: 210px; }
 }
 @media (max-width: 600px) {
   .site-nav { padding: 8px; }
   .site-nav__brand, .site-nav__links { padding: 8px 4px; }
   .site-nav__name { display: none; }
   .site-footer__title { font-size: 34px; }
-  .site-footer__art { padding-top: 300px; }
+  .site-footer__art { padding-top: 250px; }
 }
