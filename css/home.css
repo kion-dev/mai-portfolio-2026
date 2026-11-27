@@ -19,14 +19,46 @@
    and runs under the status line. The picture's top and bottom are empty, so it
    tucks up behind the intro and the status line. Margins are % of the width,
    so the overlap scales with the picture on small screens. */
+.hero__scene {
+  position: relative;
+  width: 100%;
+  margin: -12.19% 0 -12.75%;    /* -108px and -113px at 886px wide */
+  pointer-events: none;
+  user-select: none;
+}
 .hero__art {
   display: block;
   width: 100%;
   height: auto;
-  margin: -12.19% 0 -12.75%;    /* -108px and -113px at 886px wide */
   mix-blend-mode: multiply;
-  pointer-events: none;
-  user-select: none;
+}
+
+/* Snoring (intro_zzz): four hand-drawn z's cut from the 886×627 frame and
+   placed in % of it, so they stay above the red panda's head at any size.
+   Each one puffs out of the head, drifts up-left and fades; the smallest
+   (nearest the head) goes first, then a pause, like slow breathing. */
+.hero__zzz { position: absolute; inset: 0; }
+.hero__z {
+  position: absolute;
+  height: auto;
+  opacity: 0;
+  mix-blend-mode: multiply;
+  transform-origin: 100% 100%;
+  animation: hero-snore 4.2s ease-out infinite;
+}
+.hero__z--4 { left: 67.05%;  top: 21.093%; width: 1.575%; animation-delay: 0s; }
+.hero__z--3 { left: 63.575%; top: 19.042%; width: 2%;     animation-delay: 0.35s; }
+.hero__z--2 { left: 58%;     top: 16.142%; width: 3.05%;  animation-delay: 0.7s; }
+.hero__z--1 { left: 52.575%; top: 12.553%; width: 3.75%;  animation-delay: 1.05s; }
+@keyframes hero-snore {
+  0%   { opacity: 0; transform: translate(8px, 10px) scale(0.55) rotate(8deg); }
+  12%  { opacity: 1; }
+  40%  { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+  62%  { opacity: 0; transform: translate(-6px, -9px) scale(1.06) rotate(-5deg); }
+  100% { opacity: 0; transform: translate(-6px, -9px) scale(1.06) rotate(-5deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__z { animation: none; opacity: 1; }
 }
 .hero__intro, .hero__status { position: relative; z-index: 1; }
 .hero__intro { display: flex; flex-direction: column; align-items: center; max-width: 100%; }
