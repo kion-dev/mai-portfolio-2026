@@ -4,7 +4,7 @@
 
 /* ---------- Hero ---------- */
 .hero {
-  padding: 148px 0 100px;       /* 820px tall at 1440, as in Figma */
+  padding: 120px 0 100px;       /* 820px tall at 1440, as in Figma */
   display: flex;
   justify-content: center;
 }
@@ -15,14 +15,14 @@
   flex-direction: column;
   align-items: center;
 }
-/* Illustration (image_intro_state1_rei): starts 20px below the top of the title
+/* Illustration (image_intro_state1_rei): starts 48px below the top of the title
    and runs under the status line. The picture's top and bottom are empty, so it
    tucks up behind the intro and the status line. Margins are % of the width,
    so the overlap scales with the picture on small screens. */
 .hero__scene {
   position: relative;
   width: 100%;
-  margin: -12.19% 0 -12.75%;    /* -108px and -113px at 886px wide */
+  margin: -9.03% 0 -12.75%;     /* -80px and -113px at 886px wide */
   pointer-events: none;
   user-select: none;
 }
@@ -223,7 +223,7 @@
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1311px) {
+@media (max-width: 1048px) {   /* 1311px of scaled content */
   .row .card:not(.card--large) { width: calc((100% - 48px) / 2); min-width: 0; }
 }
 @media (max-width: 900px) {

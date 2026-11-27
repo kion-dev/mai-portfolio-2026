@@ -87,7 +87,7 @@
   // ---------- ink canvas ----------
   var W = 427.87, H = 413.35, dpr = 1;
   function sizeCanvas() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2) * Math.max(scale, 0.5);
+    dpr = Math.min(window.devicePixelRatio || 1, 2) * Math.max(scale, 0.5) * (draw.currentCSSZoom || 1);
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     render();
@@ -230,11 +230,17 @@
     if (held) putDown(); else if (tool) setTool(null);
   });
 
+  // the page content is drawn at --site-zoom (0.8 on larger screens, see base.css);
+  // pointer positions arrive in screen pixels, so divide them back out
+  function siteZoom() { return draw.currentCSSZoom || 1; }
+
   function moveGhost(x, y, fromKeyboard) {
     if (fromKeyboard || (!x && !y)) {
       var r = draw.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2;
     }
-    ghost.style.transform = "translate(" + (x - 43) + "px," + (y - 67) + "px)";
+    var z = siteZoom();
+    ghost.style.zoom = z;   // same size as the blocks on the page
+    ghost.style.transform = "translate(" + (x / z - 43) + "px," + (y / z - 67) + "px)";
   }
   // The floating block is for mouse/pen. On touch the picked block just stays highlighted.
   function setPointer(e) { ghost.style.display = e.pointerType === "touch" ? "none" : ""; }
@@ -263,7 +269,8 @@
   function toLocal(cx, cy) {
     var r = draw.getBoundingClientRect();
     var mx = r.left + r.width / 2, my = r.top + r.height / 2;
-    var dx = (cx - mx) / scale, dy = (cy - my) / scale;
+    var k = scale * siteZoom();
+    var dx = (cx - mx) / k, dy = (cy - my) / k;
     var c = Math.cos(-DRAW_ROT), s = Math.sin(-DRAW_ROT);
     return { x: dx * c - dy * s + W / 2, y: dx * s + dy * c + H / 2 };
   }
