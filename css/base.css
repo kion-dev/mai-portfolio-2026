@@ -63,16 +63,16 @@ body {
 
 /* ---------------------------------------------------------
    Site scale
-   On tablets and desktops (901px and wider) the whole site is drawn at
-   0.8× — text, pictures, spacing and margins all together, so the
-   proportions don't change. Phones stay at full size. The paper
-   background isn't scaled. To change the size, edit --site-zoom.
-   Screen-size rules below 1311px are written for the scaled size:
-   a rule for content narrower than N px uses max-width: N × 0.8.
+   On tablets and desktops (901px and wider) the page content is drawn
+   at 0.9× — text, pictures, spacing and margins all together, so the
+   proportions don't change. The nav and footer stay full size, and so
+   do phones and the paper background. To change the size, edit
+   --site-zoom. Screen-size rules for the page content are written for
+   the scaled size: content narrower than N px uses max-width: N × 0.9.
    --------------------------------------------------------- */
 :root { --site-zoom: 1; }
-@media (min-width: 901px) { :root { --site-zoom: 0.8; } }
-#site-nav, .site-main, .site-footer__text { zoom: var(--site-zoom); }
+@media (min-width: 901px) { :root { --site-zoom: 0.9; } }
+.site-main { zoom: var(--site-zoom); }
 
 /* The page's own content grows so the footer always sits at the bottom,
    even on short pages. */
@@ -84,13 +84,13 @@ body {
   max-width: var(--content);
   margin: 0 auto;
 }
-@media (max-width: 1048px) {   /* 1311px of scaled content */
+@media (max-width: 1179px) {   /* 1311px of scaled content */
   .container { padding-left: var(--gutter); padding-right: var(--gutter); }
 }
 
 /* Optional: add to <main> on pages whose first section doesn't already
    leave room for the fixed nav. */
-.site-main--offset { padding-top: var(--nav-h); }
+.site-main--offset { padding-top: calc(var(--nav-h) / var(--site-zoom)); }   /* the nav isn't scaled */
 
 /* ---------------------------------------------------------
    Link with hand-drawn underline (nav_item)
@@ -293,7 +293,7 @@ body {
 /* ---------------------------------------------------------
    Responsive
    --------------------------------------------------------- */
-@media (max-width: 1048px) {   /* 1311px of scaled content */
+@media (max-width: 1311px) {
   .site-footer__text { padding-left: var(--gutter); padding-right: var(--gutter); }
 }
 @media (max-width: 900px) {

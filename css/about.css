@@ -398,16 +398,16 @@
 /* ---------- responsive ---------- */
 /* the plush hangs 31px past the column; when the page's side margin is
    narrower than that, keep it inside the column instead */
-@media (max-width: 1073px) {   /* 1342px of scaled content */
+@media (max-width: 1207px) {   /* 1342px of scaled content */
   .about-collage { width: min(532px, calc(100% - 779px)); }
 }
-@media (max-width: 1048px) {   /* 1311px of scaled content */
+@media (max-width: 1179px) {   /* 1311px of scaled content */
   .stamp-area { flex-wrap: wrap; row-gap: 56px; }
   /* Figma's row of blocks is 22px wider than the kit: tighten it when space is short */
   .kit__blocks { gap: 20px; }
 }
 /* not enough room beside the text: the collage drops below the intro */
-@media (max-width: 943px) {    /* 1179px of scaled content */
+@media (max-width: 1061px) {   /* 1179px of scaled content */
   .about-collage { position: relative; top: auto; left: auto; width: min(532px, 100%); }
 }
 @media (max-width: 900px) {

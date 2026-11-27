@@ -45,7 +45,7 @@ html { scroll-behavior: smooth; }
 }
 .cs-aside__inner {
   position: sticky;
-  top: calc(var(--nav-h) + 24px);
+  top: calc(var(--nav-h) / var(--site-zoom) + 24px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -104,7 +104,7 @@ html { scroll-behavior: smooth; }
   width: 100%;
   padding-bottom: 24px;
   border-bottom: 1px solid var(--green);
-  scroll-margin-top: calc(var(--nav-h) + 24px);
+  scroll-margin-top: calc(var(--nav-h) / var(--site-zoom) + 24px);
 }
 .cs-section--bright { border-bottom-color: var(--bright-green); }
 
@@ -188,14 +188,14 @@ html { scroll-behavior: smooth; }
 .cs-missing h1 { font-family: var(--font-display); font-size: 48px; font-weight: 700; }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 900px) {    /* was 1100px: with the 0.8× scale the column only gets that narrow on phones */
+@media (max-width: 990px) {    /* 1100px of scaled content */
   :root { --cs-side: 120px; }
 }
 @media (max-width: 800px) {
   .cs-meta { flex-wrap: wrap; }
   .cs-meta__item { flex-basis: 140px; }
 }
-@media (max-width: 900px) {    /* was 960px, see above */
+@media (max-width: 900px) {    /* 960px of scaled content only happens on phones */
   .cs-hero { height: auto; aspect-ratio: 1280 / 605; }
   .cs-body { padding: 32px 0 0; max-width: 880px; margin: 0 auto; }
   .cs-aside { position: static; width: auto; padding: 0; }

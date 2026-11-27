@@ -223,7 +223,7 @@
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1048px) {   /* 1311px of scaled content */
+@media (max-width: 1179px) {   /* 1311px of scaled content */
   .row .card:not(.card--large) { width: calc((100% - 48px) / 2); min-width: 0; }
 }
 @media (max-width: 900px) {
