@@ -51,6 +51,10 @@ they get the full inked look.
   - Image: `{ image: "flow.png", alt: "What it shows", caption: "…" }`
   - Images side by side: `{ images: [{ src: "a.png", alt: "" }, { src: "b.png", alt: "" }], caption: "…" }`
   - Video: `{ image: "demo.mp4", alt: "…" }`
+  - Leaves or doodles on an image's edge: add `decor: [{ src: "images/decor/leaf.png", left: 5, top: 90, width: 8, rotate: -10, flip: false }]`
+    to an image block. `left`/`top` place the decoration's centre and `width` sizes it, all as % of the image.
+  - Smaller images (e.g. phone screens): add `imageWidth: 259` to an image block to cap each image at that
+    many pixels wide. Side-by-side images stay centred with the same gap between them.
 - **Text formatting:** a blank line starts a new paragraph, `- ` makes a bullet, `1. ` makes a numbered list. You can also use `**bold**`, `*italic*` and `[link](https://…)`.
 - **Placeholders:** set an image to `""` to show a grey box while you're drafting.
 

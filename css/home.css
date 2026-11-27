@@ -43,7 +43,7 @@
   gap: 36px;
   padding-bottom: 64px;
 }
-/* the last section ends at its content; base.css adds the 200px gap to the footer */
+/* the last section ends at its content; base.css adds the 100px gap to the footer */
 .section:last-child { padding-bottom: 0; }
 .section__title {
   width: 100%;

@@ -13,7 +13,7 @@
   white-space: nowrap;
 }
 
-/* content_about_sections — the 200px gap to the footer comes from base.css */
+/* content_about_sections — the 100px gap to the footer comes from base.css */
 .about {
   display: flex;
   flex-direction: column;

@@ -60,7 +60,7 @@
     return /^(https?:|data:|\/)/.test(path) ? path : FOLDER + slug + "/" + path;
   }
 
-  function card(slug) {
+  function card(slug, large) {
     var d = data[slug];
     if (!d) return "";
     var c = d.card || {};
@@ -79,7 +79,7 @@
     }
     var tags = c.tags || [];
 
-    return '<a class="card" href="case-study.html?p=' + encodeURIComponent(slug) + '">' +
+    return '<a class="card' + (large ? " card--large" : "") + '" href="case-study.html?p=' + encodeURIComponent(slug) + '">' +
       '<div class="card__image">' +
         (shots.length
           ? '<div class="card__mockups card__mockups--' + shots.length + '">' +
@@ -101,8 +101,13 @@
   }
 
   function render() {
-    var cards = order.map(card).filter(Boolean);
+    var found = order.filter(function (slug) { return data[slug]; });
+    // Odd number of case studies: the first one gets the big full-width card
+    // on its own row, and the rest pair up two per row so nothing is left alone.
+    var large = found.length % 2 === 1;
+    var cards = found.map(function (slug, i) { return card(slug, large && i === 0); });
     var rows = [];
+    if (large) rows.push('<div class="row">' + cards.shift() + "</div>");
     for (var i = 0; i < cards.length; i += 2) {
       rows.push('<div class="row">' + cards.slice(i, i + 2).join("") + "</div>");
     }

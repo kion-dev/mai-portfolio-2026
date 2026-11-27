@@ -84,6 +84,18 @@
     return '<div class="cs-media"><img src="' + esc(src(file)) + '" alt="' + esc(alt) + '" loading="lazy"></div>';
   }
 
+  // Small decorations (leaves, doodles) that sit on or overlap an image's edge.
+  // { src, left, top, width } are % of the image box (left/top = the decoration's centre);
+  // rotate is in degrees; flip: true mirrors it top-to-bottom.
+  function decor(list) {
+    return (Array.isArray(list) ? list : [list]).map(function (d) {
+      var t = "translate(-50%, -50%)" + (d.rotate ? " rotate(" + Number(d.rotate) + "deg)" : "") +
+        (d.flip ? " scaleY(-1)" : "");
+      return '<img class="cs-decor" src="' + esc(src(d.src)) + '" alt="" aria-hidden="true" style="left:' +
+        Number(d.left) + "%;top:" + Number(d.top) + "%;width:" + Number(d.width) + "%;transform:" + t + '">';
+    }).join("");
+  }
+
   function figure(b) {
     var inner;
     if (b.images) {
@@ -94,7 +106,11 @@
     } else {
       inner = media(b.image, b.alt, b.height);
     }
-    return '<figure class="cs-figure">' + inner +
+    if (b.decor) {
+      inner = '<div class="cs-figure__art">' + inner + decor(b.decor) + "</div>";
+    }
+    var w = Number(b.imageWidth);
+    return '<figure class="cs-figure' + (w ? ' cs-figure--sized" style="--w:' + w + 'px' : "") + '">' + inner +
       (b.caption ? '<figcaption class="cs-caption">' + inline(b.caption) + "</figcaption>" : "") +
       "</figure>";
   }
@@ -110,8 +126,8 @@
   // A section's content. Text, a title or images written straight on the
   // section (without blocks: [...]) count as its first block, so they still show.
   var SECTION_KEYS = ["nav", "heading", "id", "accent", "hidden", "blocks", "block",
-    "title", "text", "image", "images", "alt", "caption", "height"];
-  var BLOCK_KEYS = ["title", "text", "image", "images", "alt", "caption", "height"];
+    "title", "text", "image", "images", "alt", "caption", "height", "decor", "imageWidth"];
+  var BLOCK_KEYS = ["title", "text", "image", "images", "alt", "caption", "height", "decor", "imageWidth"];
 
   function sectionBlocks(sec) {
     var list = sec.blocks || sec.block || [];

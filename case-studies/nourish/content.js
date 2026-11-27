@@ -68,7 +68,7 @@ caseStudy({
       blocks: [
         {
           title: "Eating out is a gamble",
-          text: `More than 3 million Canadians live with food allergy, and 1 in 2 households is affected ([Food Allergy Canada](https://foodallergycanada.ca/wp-content/uploads/Food-Allergy-Facts.pdf)). In a 2021 survey of 10,009 Canadians, only 27.7% of people with an allergy or intolerance believed menus label allergens properly, and 46% had reacted to food at a restaurant at least once ([Dalhousie Agri-Food Analytics Lab](https://cdn.dal.ca/content/dam/dalhousie/pdf/sites/agri-food/Dal%20Report%20Allergies%20EN%20(Oct%2020%202021).pdf)).
+          text: `More than 3 million Canadians live with food allergy, and 1 in 2 households is affected ([Food Allergy Canada](https://foodallergycanada.ca/wp-content/uploads/Food-Allergy-Facts.pdf)). In a 2021 survey of 10,009 Canadians, only 27.7% of people with an allergy or intolerance believed menus label allergens properly, and 46% had reacted to food at a restaurant at least once ([Dalhousie Agri-Food Analytics Lab](https://cdn.dal.ca/content/dam/dalhousie/pdf/sites/agri-food/Dal%20Report%20Allergies%20EN%20%28Oct%2020%202021%29.pdf)).
 
 Restaurants are also where the stakes are highest. In the US, nearly half of reported fatal food allergy reactions over a 13-year period came from restaurant or food service food ([CDC, 2017](https://www.cdc.gov/mmwr/volumes/66/wr/mm6615a2.htm)).
 
@@ -410,7 +410,7 @@ Every step tied back to a goal: fewer choices per screen for decision fatigue, v
         {
           text: `- [Food Allergy Canada, Food Allergy Facts](https://foodallergycanada.ca/wp-content/uploads/Food-Allergy-Facts.pdf)
 - [Food Allergy Canada, Recipe for Success report (2024)](https://foodallergycanada.ca/wp-content/uploads/Recipe-for-Success-Consumer-Experience-Report.pdf)
-- [Dalhousie Agri-Food Analytics Lab, Food Allergies and Intolerances (2021)](https://cdn.dal.ca/content/dam/dalhousie/pdf/sites/agri-food/Dal%20Report%20Allergies%20EN%20(Oct%2020%202021).pdf)
+- [Dalhousie Agri-Food Analytics Lab, Food Allergies and Intolerances (2021)](https://cdn.dal.ca/content/dam/dalhousie/pdf/sites/agri-food/Dal%20Report%20Allergies%20EN%20%28Oct%2020%202021%29.pdf)
 - [CDC MMWR, Restaurant Food Allergy Practices (2017)](https://www.cdc.gov/mmwr/volumes/66/wr/mm6615a2.htm)
 - [Bailey et al., Restaurant staff's knowledge of anaphylaxis (2011)](https://pubmed.ncbi.nlm.nih.gov/21488998)
 - [Food Standards Agency, Young people and food allergies (2018)](https://www.food.gov.uk/print/pdf/node/1222)

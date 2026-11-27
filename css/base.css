@@ -23,7 +23,7 @@
   --content: 1280px;
   --gutter: 16px;
   --nav-h: 65px;
-  --footer-gap: 200px;   /* space between every page's content and the footer */
+  --footer-gap: 100px;   /* space between every page's content and the footer */
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
