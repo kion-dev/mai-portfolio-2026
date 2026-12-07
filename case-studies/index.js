@@ -8,9 +8,9 @@
    ========================================================= */
 
 caseStudyList([
+  "fish-tank",
   "sunlife-design-challenge",
   "nourish",
-  //"fish-tank",
   // "plant-app",
   // "another-project",
 ]);
