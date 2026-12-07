@@ -183,6 +183,26 @@ html { scroll-behavior: smooth; }
 .cs-figure--sized > .cs-media,
 .cs-figure--sized > .cs-figure__art { width: 100%; max-width: var(--w); margin: 0 auto; }
 
+/* Live website in a phone-sized window ({ embed: "https://…" } block) */
+.cs-embed { align-items: center; gap: 8px; }
+.cs-embed__frame {
+  width: 100%;
+  max-width: calc(var(--embed-w, 390px) + 20px);
+  padding: 10px;
+  background: var(--text);
+  border-radius: 40px;
+  box-shadow: 0 20px 40px -28px rgba(34, 44, 29, 0.6);
+}
+.cs-embed__frame iframe {
+  display: block;
+  width: 100%;
+  height: var(--embed-h, 760px);
+  max-height: 85vh;
+  border: 0;
+  border-radius: 30px;
+  background: #fcfdf8;
+}
+
 /* Message shown when a case study can't be found */
 .cs-missing { padding: 200px 0 0; text-align: center; display: flex; flex-direction: column; gap: 16px; align-items: center; }
 .cs-missing h1 { font-family: var(--font-display); font-size: 48px; font-weight: 700; }

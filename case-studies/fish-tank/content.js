@@ -243,11 +243,12 @@ It's very validating as a product designer to see your designs and hard work lov
       heading: "Use the app",
       blocks: [
         {
-          text: `Want to try out the demo version and see how it works? Pick a name and a tank, write an entry, and watch your fish paint itself in.
-
-[Open the Dive demo](case-studies/fish-tank/app/index.html)
-
-Your entries stay in your own browser. If recording doesn't work, tap "or type it out."`,
+          text: `Want to try out the demo version and see how it works? Pick a name and a tank, write an entry, and watch your fish paint itself in, right here in the window below.`,
+        },
+        {
+          embed: "https://fish-tank-live.vercel.app/tank",
+          title: "Dive demo app, live",
+          caption: "The live demo. Your entries stay in your own browser.",
         },
       ],
     },

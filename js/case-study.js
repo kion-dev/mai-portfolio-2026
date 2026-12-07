@@ -115,7 +115,19 @@
       "</figure>";
   }
 
+  // A live website shown in a phone-sized window that visitors can use right on the page.
+  // { embed: "https://…", title: "What it is", caption: "…", height: 760, width: 390 }
+  function embed(b) {
+    var w = Number(b.width) || 390, h = Number(b.height) || 760;
+    return '<figure class="cs-figure cs-embed" style="--embed-w:' + w + "px;--embed-h:" + h + 'px">' +
+      '<div class="cs-embed__frame"><iframe src="' + esc(src(b.embed)) + '" title="' + esc(b.title || b.alt || "Live preview") +
+        '" loading="lazy" allow="microphone; autoplay; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
+      (b.caption ? '<figcaption class="cs-caption">' + inline(b.caption) + "</figcaption>" : "") +
+      "</figure>";
+  }
+
   function block(b) {
+    if (b.embed) return embed(b);
     if ("image" in b || b.images) return figure(b);
     return '<div class="cs-block">' +
       (b.title ? '<h3 class="cs-block__title">' + inline(b.title) + "</h3>" : "") +
@@ -126,8 +138,8 @@
   // A section's content. Text, a title or images written straight on the
   // section (without blocks: [...]) count as its first block, so they still show.
   var SECTION_KEYS = ["nav", "heading", "id", "accent", "hidden", "blocks", "block",
-    "title", "text", "image", "images", "alt", "caption", "height", "decor", "imageWidth"];
-  var BLOCK_KEYS = ["title", "text", "image", "images", "alt", "caption", "height", "decor", "imageWidth"];
+    "title", "text", "image", "images", "alt", "caption", "height", "decor", "imageWidth", "embed", "width"];
+  var BLOCK_KEYS = ["title", "text", "image", "images", "alt", "caption", "height", "decor", "imageWidth", "embed", "width"];
 
   function sectionBlocks(sec) {
     var list = sec.blocks || sec.block || [];
