@@ -21,7 +21,7 @@
   var NAV = [
     { id: "work",   label: "work",   href: "index.html" },
     { id: "about",  label: "about",  href: "about.html" },
-    { id: "play",   label: "play",   href: "play.html" },
+    { id: "play",   label: "play",   href: "play.html", hidden: true }, // hidden while the playground is being designed — remove `hidden` to show it again
     { id: "resume", label: "resume", href: "resume.html" },
     { id: "email",  label: "email",  href: "mailto:hello@example.com", external: true }
   ];
@@ -51,6 +51,8 @@
     var ext = /^https?:/.test(item.href) ? ' target="_blank" rel="noopener"' : "";
     return '<a class="nav-item" href="' + esc(url(item)) + '"' + ext + (extra || "") + ">" + esc(item.label) + "</a>";
   }
+
+  NAV = NAV.filter(function (n) { return !n.hidden; });
 
   var navHTML =
     '<nav class="site-nav" aria-label="Main">' +
