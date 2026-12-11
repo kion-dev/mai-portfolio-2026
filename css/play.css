@@ -1,0 +1,126 @@
+/* =========================================================
+   Playground page (Figma: 161:558)
+   Title + description, then a gallery of three columns.
+   Every piece keeps its own shape (no fixed heights) and
+   goes into whichever column is shortest, so the columns
+   stay even. Layout: js/play.js · content: play/content.js
+   ========================================================= */
+
+/* content_play — the 100px gap to the footer comes from base.css */
+.play {
+  display: flex;
+  flex-direction: column;
+  padding-top: 164px;          /* 100 + 64 in Figma, under the fixed nav */
+}
+
+/* ---------- section_hero ---------- */
+.play-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-bottom: 32px;
+}
+.play-hero__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 48px;
+  line-height: normal;
+  padding-bottom: 8px;
+}
+.play-hero__desc {
+  font-size: 16px;
+  padding-bottom: 16px;
+}
+
+/* ---------- gallery ----------
+   --cols is read by js/play.js: change it here to change the column count. */
+.play-grid {
+  --cols: 3;
+  --gap: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap);
+  padding: 10px 0;
+}
+.play-col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.play-tile {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: var(--text);     /* dark box while a piece loads, as in Figma */
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.play-tile.is-in { opacity: 1; transform: none; }
+
+.play-tile img,
+.play-tile video,
+.play-tile iframe,
+.play-tile__link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.play-tile img,
+.play-tile video { object-fit: cover; }
+
+/* placeholder (an item with src: "") and missing files */
+.play-tile__ph {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  color: var(--bg);
+  font-size: 14px;
+  text-align: center;
+  opacity: 0.7;
+}
+
+/* caption: slides up over the bottom of the piece on hover */
+.play-tile__cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 32px 14px 12px;
+  color: var(--bg);
+  font-size: 14px;
+  line-height: 1.35;
+  background: linear-gradient(to top, rgba(24, 31, 20, 0.75), rgba(24, 31, 20, 0));
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+.play-tile:hover .play-tile__cap,
+.play-tile:focus-within .play-tile__cap { opacity: 1; transform: none; }
+@media (hover: none) { .play-tile__cap { display: none; } }  /* shown in the full-screen viewer instead */
+
+.play-tile__link:focus-visible { outline: 2px solid var(--bg); outline-offset: -4px; }
+
+/* a note if play/content.js is missing or broken */
+.play-note { font-size: 16px; opacity: 0.7; padding: 10px 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .play-tile, .play-tile__cap { transition: none; transform: none; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .play { padding-top: 120px; }
+  .play-hero__title { font-size: 40px; }
+  .play-grid { --cols: 2; }
+}
+@media (max-width: 500px) {
+  .play-grid { --cols: 1; }
+}

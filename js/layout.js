@@ -21,8 +21,8 @@
   var NAV = [
     { id: "work",   label: "work",   href: "index.html" },
     { id: "about",  label: "about",  href: "about.html" },
-    { id: "play",   label: "play",   href: "play.html", hidden: true }, // hidden while the playground is being designed — remove `hidden` to show it again
-    { id: "resume", label: "resume", href: "resume.html" },
+    { id: "play",   label: "play",   href: "play.html" },
+    { id: "resume", label: "resume", href: "https://drive.google.com/file/d/186FqoIkgvHHMfn2hDf1W4-bcdHkbZAkh/view?usp=drive_link" },
     { id: "email",  label: "email",  href: "mailto:hello@example.com", external: true }
   ];
 

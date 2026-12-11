@@ -15,7 +15,9 @@
 (function () {
   "use strict";
 
-  var SELECTOR = ".cs-figure .cs-media img";
+  // which images open full screen; a page can set its own with
+  // <script src="js/lightbox.js" data-selector="…"> (play.html does)
+  var SELECTOR = (document.currentScript && document.currentScript.getAttribute("data-selector")) || ".cs-figure .cs-media img";
   var CLICK_ZOOM = 2.5;      // how far a click on the image zooms in
   var MIN_MAX_ZOOM = 3;      // you can always zoom to at least 3x the fitted size…
   var DETAIL_ZOOM = 2;       // …or to 2x the file's real pixels, whichever is more

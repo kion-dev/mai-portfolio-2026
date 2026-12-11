@@ -63,16 +63,20 @@ body {
 
 /* ---------------------------------------------------------
    Site scale
-   On tablets and desktops (901px and wider) the page content is drawn
-   at 0.9× — text, pictures, spacing and margins all together, so the
-   proportions don't change. The nav and footer stay full size, and so
-   do phones and the paper background. To change the size, edit
-   --site-zoom. Screen-size rules for the page content are written for
-   the scaled size: content narrower than N px uses max-width: N × 0.9.
+   On tablets and desktops (901px and wider) the page content and the
+   footer's text block are drawn at 0.9× — text, pictures, spacing and
+   margins all together, so the proportions don't change. The nav and the
+   footer's link columns stay full size (the footer title is scaled); the
+   footer hills fill the full width; phones and the paper background stay
+   full size.
+   To change the size, edit --site-zoom. Screen-size rules are written
+   for the scaled size: content narrower than N px uses max-width: N × 0.9.
    --------------------------------------------------------- */
 :root { --site-zoom: 1; }
 @media (min-width: 901px) { :root { --site-zoom: 0.9; } }
-.site-main { zoom: var(--site-zoom); }
+.site-main, .site-footer__text { zoom: var(--site-zoom); }
+/* footer link columns back at full size inside the scaled footer text */
+.site-footer__links { zoom: calc(1 / var(--site-zoom)); }
 
 /* The page's own content grows so the footer always sits at the bottom,
    even on short pages. */
@@ -293,7 +297,7 @@ body {
 /* ---------------------------------------------------------
    Responsive
    --------------------------------------------------------- */
-@media (max-width: 1311px) {
+@media (max-width: 1179px) {   /* 1311px of scaled content */
   .site-footer__text { padding-left: var(--gutter); padding-right: var(--gutter); }
 }
 @media (max-width: 900px) {

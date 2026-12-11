@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playground — Mai Nguyen</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nunito:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/lightbox.css">
+<link rel="stylesheet" href="css/play.css">
+</head>
+<body>
+<header id="site-nav"></header>
+
+<!-- Playground page (Figma: 161:558). The pictures and videos are listed
+     in play/content.js — see play/README.md. Gallery logic: js/play.js -->
+<main class="site-main">
+  <div class="container">
+    <div class="play">
+
+      <!-- section_hero -->
+      <section class="play-hero">
+        <h1 class="play-hero__title">Playground</h1>
+        <p class="play-hero__desc">Welcome to the chaos. Here I build things for fun or for clients!</p>
+      </section>
+
+      <!-- gallery: three columns, each piece keeps its own height -->
+      <div class="play-grid" id="play-grid" aria-label="Playground gallery"></div>
+
+    </div>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/layout.js" data-root="./" data-page="play"></script>
+<script src="js/play.js"></script>
+<script src="js/lightbox.js" data-selector=".play-tile--zoom img"></script>
+</body>
+</html>
