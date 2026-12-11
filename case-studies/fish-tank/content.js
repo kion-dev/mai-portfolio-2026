@@ -13,43 +13,27 @@
      (nav: false = not in the side list, hidden: true = draft, not shown)
    ========================================================= */
 
+// Edited with case-study-editor.html: saving there rewrites this file, so comments below this line aren't kept.
+
 caseStudy({
   title: "Dive",
-  // Full description, shown at the top of the case study page
-  description:
-    "Turning thoughts into colourful fish. Dive is a voice journal where every entry becomes a watercolour fish in your tank. I conceived and made it as part of Socratica End of Term F26, and there's a demo version that anyone can try.",
-
-  // The card on the home page. The title comes from above unless you add title: here.
-  // images: ["screen-1.png", "screen-2.png"] = 1–3 screens shown small on the dotted card ("image" for one); none = dots only; leave both out to use the hero image.
+  description: "Turning thoughts into colourful fish. Dive is a voice journal where every entry becomes a watercolour fish in your tank. I conceived and made it as part of Socratica End of Term F26, and there's a demo version that anyone can try.",
   card: {
-    // Short description for the card ("" = use the full description above)
     description: "Turning thoughts into colourful fish, one voice memo at a time.",
-    // Screens shown small on the card's dotted backdrop (1–3)
     images: ["s-typing.webp", "s-tank.webp", "s-memory-joy.webp"],
     tags: ["Personal Project", "Product Design"],
-
-    // The rubber stamp on the cover. Leave it out for the house stamp,
-    // or change only what you need — the rest comes from js/stamp.js.
-    stamp: {
-      logo: "", // e.g. "logo.png" in this folder; "" = house logo
-      top: "Self initiated", // text along the top
-      bottom: "2026", // text along the bottom
-    },
+    stamp: { logo: "stamp-fish-lineart.png", rotation: 8, top: "Dive" },
   },
-
-  // Big image at the top. "" = empty placeholder.
   hero: {
     image: "cover.webp",
     alt: "Five watercolour goldfish in blue, gold, pink, green and yellow, each painted from a journal entry",
   },
-
   meta: [
     { label: "Role", value: "Product designer :P" },
-    { label: "Tools", value: "Figma, Photoshop and Claude" },
+    { label: "Tools", value: "Figma, Photoshop + Claude" },
     { label: "Timeline", value: "2 weeks" },
     { label: "Status", value: "Published (demo version)" },
   ],
-
   sections: [
     {
       nav: "Context",
@@ -69,7 +53,6 @@ I still wanted a creative way to see my ramblings, and a quick way to find my th
         },
       ],
     },
-
     {
       nav: "Demo",
       heading: "Demo of the app",
@@ -90,13 +73,12 @@ I still wanted a creative way to see my ramblings, and a quick way to find my th
         },
       ],
     },
-
     {
       nav: "Concept",
       heading: "Why fish, and literally not anything else",
       blocks: [
         {
-          text: `Growing up, I always had pet fish. When I'm stressed, one of my coping strategies is watching fish tank sensory videos. I also like to joke that my brain turns fish-like when I'm knee-deep in designing.`,
+          text: "Growing up, I always had pet fish. When I'm stressed, one of my coping strategies is watching fish tank sensory videos. I also like to joke that my brain turns fish-like when I'm knee-deep in designing.",
         },
         {
           title: "Ideation",
@@ -110,7 +92,6 @@ I still wanted a creative way to see my ramblings, and a quick way to find my th
         },
       ],
     },
-
     {
       nav: "How I made it",
       heading: "Designer first, vibe coding second",
@@ -131,8 +112,14 @@ I still wanted a creative way to see my ramblings, and a quick way to find my th
         {
           images: [
             { src: "s-name.webp", alt: "Welcome screen asking what should we call you" },
-            { src: "s-goals.webp", alt: "Goal options such as Understand my emotions and Aid with therapy sessions" },
-            { src: "s-choose-tank.webp", alt: "Choose your tank: glass tank, with round bowl and tall vase as other options" },
+            {
+              src: "s-goals.webp",
+              alt: "Goal options such as Understand my emotions and Aid with therapy sessions",
+            },
+            {
+              src: "s-choose-tank.webp",
+              alt: "Choose your tank: glass tank, with round bowl and tall vase as other options",
+            },
           ],
           caption: "Name, goals and choosing this month's tank",
           imageWidth: 240,
@@ -143,17 +130,32 @@ I still wanted a creative way to see my ramblings, and a quick way to find my th
         },
         {
           images: [
-            { src: "s-prompt.webp", alt: "Record a fish memo with the prompt what made me smile today, even a little" },
-            { src: "s-typing.webp", alt: "Typed entry with the fish half coloured in gold and green" },
-            { src: "s-fish-of-day.webp", alt: "Here's your fish of the day, with a Put it in the tank button" },
+            {
+              src: "s-prompt.webp",
+              alt: "Record a fish memo with the prompt what made me smile today, even a little",
+            },
+            {
+              src: "s-typing.webp",
+              alt: "Typed entry with the fish half coloured in gold and green",
+            },
+            {
+              src: "s-fish-of-day.webp",
+              alt: "Here's your fish of the day, with a Put it in the tank button",
+            },
           ],
           caption: "A prompt, the fish colouring in as you write, and your fish of the day",
           imageWidth: 240,
         },
         {
           images: [
-            { src: "s-tank.webp", alt: "December tank with five colourful fish and Add, Filter, Scoop and Feed tools" },
-            { src: "s-habits-done.webp", alt: "Habit tracker: finish all your tasks to feed the fishies" },
+            {
+              src: "s-tank.webp",
+              alt: "December tank with five colourful fish and Add, Filter, Scoop and Feed tools",
+            },
+            {
+              src: "s-habits-done.webp",
+              alt: "Habit tracker: finish all your tasks to feed the fishies",
+            },
             { src: "s-feed.webp", alt: "Dragging the food shaker over the tank" },
           ],
           caption: "Your tank, and feeding the fish once your habits are done",
@@ -162,7 +164,10 @@ I still wanted a creative way to see my ramblings, and a quick way to find my th
         {
           images: [
             { src: "s-scoop.webp", alt: "Dragging the net over a blue fish in the tank" },
-            { src: "s-memory-sad.webp", alt: "Memory view: Fish emotion identified as sadness and trust, with the transcript" },
+            {
+              src: "s-memory-sad.webp",
+              alt: "Memory view: Fish emotion identified as sadness and trust, with the transcript",
+            },
             { src: "s-filter-month.webp", alt: "Sort your fishies by dates, emotions or month" },
           ],
           caption: "Scooping a fish to read the memory, and filtering by month. Journal entries are sample text.",
@@ -170,13 +175,12 @@ I still wanted a creative way to see my ramblings, and a quick way to find my th
         },
       ],
     },
-
     {
       nav: "Creative direction",
       heading: "How do the watercolour fishies work?",
       blocks: [
         {
-          text: `In digital art, there's a method where you paint in greyscale first, then use sliders or gradient maps to "colour it in." I drew two layers for each fish: the line art, and a greyscale watercolour version. Then I asked Claude to imitate a gradient map that adjusts the colour and intensity of the greyscale layer.`,
+          text: "In digital art, there's a method where you paint in greyscale first, then use sliders or gradient maps to \"colour it in.\" I drew two layers for each fish: the line art, and a greyscale watercolour version. Then I asked Claude to imitate a gradient map that adjusts the colour and intensity of the greyscale layer.",
         },
         {
           images: [
@@ -188,7 +192,7 @@ I still wanted a creative way to see my ramblings, and a quick way to find my th
         },
         {
           title: "Plutchik's wheel of emotions",
-          text: `Each fish's colour comes from Plutchik's wheel of emotions, which I use to describe how I'm feeling. What's special about this wheel is that the outer rim holds the mildest version of each emotion and the centre holds the most intense, and the depth of the colour shows that intensity.`,
+          text: "Each fish's colour comes from Plutchik's wheel of emotions, which I use to describe how I'm feeling. What's special about this wheel is that the outer rim holds the mildest version of each emotion and the centre holds the most intense, and the depth of the colour shows that intensity.",
         },
         {
           image: "plutchik-palette.webp",
@@ -196,7 +200,7 @@ I still wanted a creative way to see my ramblings, and a quick way to find my th
           caption: "The colour study: each emotion keeps its traditional hue, and intensity works like a painter's water",
         },
         {
-          text: `The wheel helps me be clear about how I'm feeling. From the voice memo's transcript, Dive identifies my top three emotions and colours the fish in with them. Opening a fish shows which emotions it found, and the words that gave them away.`,
+          text: "The wheel helps me be clear about how I'm feeling. From the voice memo's transcript, Dive identifies my top three emotions and colours the fish in with them. Opening a fish shows which emotions it found, and the words that gave them away.",
         },
         {
           image: "s-memory-joy.webp",
@@ -218,7 +222,6 @@ So when I go back to a previous month, the fishies in that tank have faded, like
         },
       ],
     },
-
     {
       nav: "Socratica EOT",
       heading: "Socratica EOT and my experience",
@@ -230,20 +233,25 @@ It's very validating as a product designer to see your designs and hard work lov
         },
         {
           images: [
-            { src: "event-demo.webp", alt: "Mai at her table explaining Dive, with the fish tank app open on her laptop and her sketchbook on an easel" },
-            { src: "event-table.webp", alt: "Mai giving a peace sign behind her demo table with the app, sketchbook, sticky notes and a watercolour palette" },
+            {
+              src: "event-demo.webp",
+              alt: "Mai at her table explaining Dive, with the fish tank app open on her laptop and her sketchbook on an easel",
+            },
+            {
+              src: "event-table.webp",
+              alt: "Mai giving a peace sign behind her demo table with the app, sketchbook, sticky notes and a watercolour palette",
+            },
           ],
           caption: "Explaining the fishies at my demo table",
         },
       ],
     },
-
     {
       nav: "Try it",
       heading: "Use the app",
       blocks: [
         {
-          text: `Want to try out the demo version and see how it works? Pick a name and a tank, write an entry, and watch your fish paint itself in, right here in the window below.`,
+          text: "Want to try out the demo version and see how it works? Pick a name and a tank, write an entry, and watch your fish paint itself in, right here in the window below.",
         },
         {
           embed: "https://fish-tank-live.vercel.app/tank",
@@ -252,7 +260,6 @@ It's very validating as a product designer to see your designs and hard work lov
         },
       ],
     },
-
     {
       nav: "What I've learnt",
       heading: "What I've learnt",
@@ -271,17 +278,16 @@ Guiding the creative direction myself, I could explore while keeping everything 
         },
         {
           title: "Products you make for yourself can be loved by others too",
-          text: `I've been making silly apps and interactions like this for myself for a while, but I never liked sharing them because they feel personal. After sharing at EOT, I realized a lot of people also need an app like this to stay consistent, and that something I made for myself can help them too.`,
+          text: "I've been making silly apps and interactions like this for myself for a while, but I never liked sharing them because they feel personal. After sharing at EOT, I realized a lot of people also need an app like this to stay consistent, and that something I made for myself can help them too.",
         },
       ],
     },
-
     {
       nav: "Next steps",
       heading: "Next steps",
       blocks: [
         {
-          text: `EOT participants asked for the app to be shared more widely, so I'm fixing its usability and working with engineer friends to bring Dive to everyone!`,
+          text: "EOT participants asked for the app to be shared more widely, so I'm fixing its usability and working with engineer friends to bring Dive to everyone!",
         },
       ],
     },

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Case study editor — Mai Nguyen</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Geist+Mono:wght@400..800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/play-editor.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/case-study-editor.css">
+</head>
+<body class="ed-body">
+
+<!--
+  Case study editor — only for you, not linked from the site.
+  Open this file in Chrome (or Edge / Arc), choose the Portfolio folder, then
+  edit a case study's page (title, details, sections, text and pictures) and its
+  home page card (screens, tags, stamp), with live previews. Save rewrites case-studies/<name>/content.js and copies
+  new pictures into that case study's folder. Logic: js/case-study-editor.js
+-->
+<header class="ed-top">
+  <div class="ed-top__brand">
+    <img src="assets/logo.png" alt="" width="24" height="23">
+    <span>Case study editor</span>
+  </div>
+  <div class="ce-pick" id="pick" hidden>
+    <label class="ce-pick__label" for="study">Editing</label>
+    <select id="study" class="ce-select"></select>
+    <button class="ed-btn ed-btn--ghost ed-btn--small" id="new-study" type="button">+ New case study</button>
+  </div>
+  <div class="ed-top__actions">
+    <span class="ed-status" id="status" aria-live="polite"></span>
+    <a class="ed-btn ed-btn--ghost" id="view" href="case-study.html" target="_blank" rel="noopener">View page</a>
+    <button class="ed-btn" id="save" type="button" disabled>Save</button>
+  </div>
+</header>
+
+<!-- before a folder is chosen -->
+<section class="ed-start" id="start">
+  <h1 class="ed-start__title">Case study editor</h1>
+  <p class="ed-start__desc">Write and arrange a case study's page: its title, details, sections, text and pictures. A live preview shows the real page as you type, before anything is saved.</p>
+  <div class="ed-start__btns">
+    <button class="ed-btn ed-btn--big" id="reopen" type="button" hidden>Reopen the Portfolio folder</button>
+    <button class="ed-btn ed-btn--big" id="open" type="button">Choose the Portfolio folder</button>
+  </div>
+  <p class="ed-start__hint">Pick <b>Portfolio</b> (or Portfolio/case-studies). Your browser will ask to let this page edit it.</p>
+  <p class="ed-start__warn" id="unsupported" hidden>This browser can't save to folders. Open this page in Chrome, Edge or Arc.</p>
+</section>
+
+<!-- the editor -->
+<div class="ce" id="editor" hidden>
+  <div class="ce-form" id="form" aria-label="Case study content"></div>
+
+  <div class="ce-preview" id="preview-pane">
+    <div class="ce-preview__bar">
+      <span class="ed-label">Preview</span>
+      <span class="ed-help">Updates as you type. Nothing is saved until you press Save.</span>
+      <div class="ce-widths" role="radiogroup" aria-label="Preview width">
+        <button type="button" role="radio" data-w="1440" aria-checked="true">Desktop</button>
+        <button type="button" role="radio" data-w="390" aria-checked="false">Phone</button>
+      </div>
+    </div>
+    <div class="ce-preview__stage" id="stage">
+      <div class="ce-preview__scale" id="scale">
+        <iframe id="preview" title="Live preview of the case study page"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="file-input" accept="image/*,video/*,.jpg,.jpeg,.png,.gif,.webp,.avif,.svg,.mp4,.mov,.m4v,.webm" hidden>
+<div class="ed-dropzone" id="dropzone" aria-hidden="true"><p>Drop it on a picture box</p></div>
+
+<script src="js/stamp.js"></script>
+<script src="js/case-study-editor.js"></script>
+</body>
+</html>

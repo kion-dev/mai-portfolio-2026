@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Playground editor — Mai Nguyen</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/play-editor.css">
+</head>
+<body class="ed-body">
+
+<!--
+  Playground editor — only for you, not linked from the site.
+  Open this file in Chrome (or Edge / Arc), choose the play folder, then add
+  pictures, videos and PDFs, crop, describe and reorder them. Save writes play/content.js and copies
+  new files into the play folder. Logic: js/play-editor.js
+-->
+<header class="ed-top">
+  <div class="ed-top__brand">
+    <img src="assets/logo.png" alt="" width="24" height="23">
+    <span>Playground editor</span>
+  </div>
+  <div class="ed-top__actions">
+    <span class="ed-status" id="status" aria-live="polite"></span>
+    <a class="ed-btn ed-btn--ghost" href="play.html" target="_blank" rel="noopener">View playground</a>
+    <button class="ed-btn" id="save" type="button" disabled>Save</button>
+  </div>
+</header>
+
+<!-- before a folder is chosen -->
+<section class="ed-start" id="start">
+  <h1 class="ed-start__title">Playground editor</h1>
+  <p class="ed-start__desc">Add pictures, videos and PDFs, crop how they show in the gallery, and write alt text. Your original files are never changed. Visitors can still click a piece to see all of it.</p>
+  <div class="ed-start__btns">
+    <button class="ed-btn ed-btn--big" id="reopen" type="button" hidden>Reopen the play folder</button>
+    <button class="ed-btn ed-btn--big" id="open" type="button">Choose the play folder</button>
+  </div>
+  <p class="ed-start__hint">Pick <b>Portfolio/play</b> (or the Portfolio folder itself). Your browser will ask to let this page edit it.</p>
+  <p class="ed-start__warn" id="unsupported" hidden>This browser can't save to folders. Open this page in Chrome, Edge or Arc.</p>
+</section>
+
+<!-- the editor -->
+<div class="ed" id="editor" hidden>
+
+  <!-- left: every piece, in gallery order -->
+  <aside class="ed-list" aria-label="Pieces">
+    <label class="ed-drop" id="drop">
+      <input type="file" id="file-input" multiple
+             accept="image/*,video/*,application/pdf,.jpg,.jpeg,.png,.gif,.webp,.avif,.svg,.mp4,.mov,.m4v,.webm,.pdf">
+      <span class="ed-drop__plus" aria-hidden="true">+</span>
+      <span><b>Add pictures, videos or PDFs</b><br>or drop files or folders anywhere</span>
+    </label>
+    <p class="ed-list__count" id="count"></p>
+    <ol class="ed-items" id="items"></ol>
+    <div class="ed-items-add">
+      <button class="ed-add-tile" id="add-end" type="button">
+        <span class="ed-add-tile__plus" aria-hidden="true">+</span>
+        <span>Add at the end</span>
+      </button>
+      <button class="ed-add-tile ed-add-tile--ph" id="add-placeholder" type="button">
+        <span class="ed-add-tile__box" aria-hidden="true"></span>
+        <span>Add a placeholder</span>
+      </button>
+    </div>
+    <p class="ed-help">Drop files on a piece to put them before it, or on a placeholder to fill it.</p>
+  </aside>
+
+  <!-- right: the selected piece -->
+  <main class="ed-panel" id="panel">
+    <p class="ed-empty" id="empty">Pick a piece on the left, or add a new one.</p>
+
+    <div class="ed-piece" id="piece" hidden>
+      <div class="ed-piece__head">
+        <p class="ed-piece__name" id="piece-name"></p>
+        <div class="ed-piece__move">
+          <button class="ed-icon" id="up" type="button" aria-label="Move earlier">↑</button>
+          <button class="ed-icon" id="down" type="button" aria-label="Move later">↓</button>
+        </div>
+      </div>
+
+      <!-- an empty spot: fill it -->
+      <section class="ed-fill" id="fill-section" hidden>
+        <button class="ed-fill__btn" id="fill" type="button">
+          <span class="ed-drop__plus" aria-hidden="true">+</span>
+          <span><b>Put a picture, video or PDF here</b><br>or drop a file on this box</span>
+        </button>
+        <p class="ed-hint">It takes this spot in the playground. Anything you've written below stays with it.</p>
+      </section>
+
+      <!-- crop -->
+      <section class="ed-crop" id="crop-section">
+        <div class="ed-crop__bar">
+          <span class="ed-label">Crop</span>
+          <div class="ed-ratios" id="ratios" role="radiogroup" aria-label="Crop shape">
+            <button type="button" role="radio" data-ratio="none">Whole</button>
+            <button type="button" role="radio" data-ratio="free">Free</button>
+            <button type="button" role="radio" data-ratio="1/1">1:1</button>
+            <button type="button" role="radio" data-ratio="4/5">4:5</button>
+            <button type="button" role="radio" data-ratio="3/4">3:4</button>
+            <button type="button" role="radio" data-ratio="2/3">2:3</button>
+            <button type="button" role="radio" data-ratio="9/16">9:16</button>
+            <button type="button" role="radio" data-ratio="4/3">4:3</button>
+            <button type="button" role="radio" data-ratio="3/2">3:2</button>
+            <button type="button" role="radio" data-ratio="16/9">16:9</button>
+          </div>
+        </div>
+        <div class="ed-stage" id="stage">
+          <div class="ed-frame" id="frame">
+            <!-- media goes here -->
+            <div class="ed-box" id="box" tabindex="0" aria-label="Crop area. Drag to move, or use the arrow keys.">
+              <span class="ed-box__grid" aria-hidden="true"></span>
+              <span class="ed-h" data-h="nw"></span><span class="ed-h" data-h="ne"></span>
+              <span class="ed-h" data-h="sw"></span><span class="ed-h" data-h="se"></span>
+              <span class="ed-h ed-h--edge" data-h="n"></span><span class="ed-h ed-h--edge" data-h="s"></span>
+              <span class="ed-h ed-h--edge" data-h="e"></span><span class="ed-h ed-h--edge" data-h="w"></span>
+            </div>
+          </div>
+          <p class="ed-stage__note" id="stage-note" hidden></p>
+        </div>
+        <p class="ed-hint" id="crop-hint">Drag the box to choose what shows in the gallery. Visitors can still click to see the whole piece.</p>
+      </section>
+
+      <!-- words -->
+      <section class="ed-fields">
+        <label class="ed-field">
+          <span class="ed-label">Alt text <span class="ed-need" id="alt-need">needed</span></span>
+          <textarea id="f-alt" rows="3" placeholder="What does it show? e.g. Pencil sketch of a red panda napping on a branch"></textarea>
+          <span class="ed-help">Read aloud by screen readers. Describe what's in the picture, not that it's a picture.</span>
+        </label>
+        <label class="ed-field">
+          <span class="ed-label">Caption <span class="ed-opt">optional</span></span>
+          <input id="f-caption" type="text" placeholder="Shows when someone hovers over it">
+        </label>
+        <label class="ed-field">
+          <span class="ed-label">Link <span class="ed-opt">optional</span></span>
+          <input id="f-link" type="url" placeholder="https://… — clicking opens this instead of the full view">
+        </label>
+        <div class="ed-field" id="page-field" hidden>
+          <label class="ed-label" for="f-page">PDF page on the tile</label>
+          <div class="ed-page">
+            <input id="f-page" type="number" min="1" value="1" inputmode="numeric">
+            <span id="page-of"></span>
+            <button class="ed-btn ed-btn--ghost ed-btn--small" id="open-pdf" type="button">Open the PDF</button>
+          </div>
+          <span class="ed-help">The tile shows a picture of this page. Clicking it on the playground opens the whole PDF.</span>
+        </div>
+        <label class="ed-field" id="ratio-field" hidden>
+          <span class="ed-label">Shape</span>
+          <input id="f-ratio" type="text" placeholder="e.g. 16/9">
+        </label>
+        <label class="ed-check">
+          <input id="f-hidden" type="checkbox">
+          <span>Hide from the playground (keeps it here for later)</span>
+        </label>
+        <button class="ed-btn ed-btn--danger" id="remove" type="button">Remove from playground</button>
+        <p class="ed-help">Removing takes it off the list. The file stays in the play folder.</p>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="ed-dropzone" id="dropzone" aria-hidden="true"><p>Drop pictures, videos, PDFs or folders</p></div>
+
+<script src="js/play-editor.js"></script>
+</body>
+</html>

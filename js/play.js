@@ -6,8 +6,12 @@
    into whichever column is shortest, in list order, so the first
    items stay near the top.
 
-   Images open full screen (js/lightbox.js). Videos play muted
-   and on a loop while they're on screen.
+   Pieces can be cropped (play-editor.html saves the crop in
+   content.js; the file itself isn't touched). Clicking a frame shows
+   the whole, uncropped piece: images open in js/lightbox.js, videos
+   in a full-size player with sound, PDFs (pdf: "x.pdf" next to a
+   picture of a page in src) open whole in the browser's PDF viewer. In the gallery videos play muted
+   on a loop while they're on screen.
    ========================================================= */
 (function () {
   "use strict";
@@ -60,11 +64,23 @@
     if (it.width && it.height) r = it.width / it.height;
     return r > 0 ? r : 0;
   }
+  // crop: { x, y, w, h } as fractions (0–1) of the whole picture, set in
+  // play-editor.html. The file itself is never changed.
+  function cropOf(it) {
+    var c = it.crop;
+    if (!c || !(c.w > 0) || !(c.h > 0)) return null;
+    var x = Math.max(0, +c.x || 0), y = Math.max(0, +c.y || 0);
+    var w = Math.min(c.w, 1 - x), h = Math.min(c.h, 1 - y);
+    if (w >= 0.999 && h >= 0.999) return null;
+    return { x: x, y: y, w: w, h: h };
+  }
 
   function makeTile(it, i) {
     var fig = document.createElement("figure");
     fig.className = "play-tile";
-    var given = ratioOf(it);
+    var crop = it.embed || !it.src ? null : cropOf(it);
+    // with a crop, the shape comes from the file and the crop, not `ratio`
+    var given = crop ? (it.width && it.height ? it.width / it.height : 0) : ratioOf(it);
     var media, ready;
 
     if (it.embed) {
@@ -106,14 +122,14 @@
       ready = sizeOf(media, given, "load", function () {
         return media.naturalWidth ? media.naturalWidth / media.naturalHeight : 0;
       });
-      if (!it.link) fig.classList.add("play-tile--zoom");
+      if (!it.link && !it.pdf) fig.classList.add("play-tile--zoom");
     }
 
     // a missing file: show its name instead of a broken image
     media.addEventListener("error", function () {
       var ph = document.createElement("div");
       ph.className = "play-tile__ph";
-      ph.textContent = "Missing: " + it.src;
+      ph.textContent = media.tagName === "VIDEO" ? "Video unavailable" : "Missing: " + it.src;
       if (media.parentNode) media.parentNode.replaceChild(ph, media);
       fig.classList.remove("play-tile--zoom");
     });
@@ -137,12 +153,108 @@
       fig.appendChild(cap);
     }
 
-    var tile = { el: fig, video: media.tagName === "VIDEO" ? media : null };
+    var isVideo = media.tagName === "VIDEO";
+    var tile = { el: fig, video: isVideo ? media : null };
+
+    if (crop) {
+      // the whole picture, scaled and shifted so only the crop shows in the frame
+      fig.classList.add("play-tile--crop");
+      media.style.width = (100 / crop.w) + "%";
+      media.style.height = (100 / crop.h) + "%";
+      media.style.left = (-100 * crop.x / crop.w) + "%";
+      media.style.top = (-100 * crop.y / crop.h) + "%";
+    }
+
+    // PDFs: the tile is a picture of a page; a small tag says it's a PDF
+    if (it.pdf) {
+      var tag = document.createElement("span");
+      tag.className = "play-tile__tag";
+      tag.textContent = "PDF";
+      tag.setAttribute("aria-hidden", "true");
+      fig.appendChild(tag);
+    }
+
+    // videos and PDFs: click the frame to see the whole thing
+    if ((isVideo || it.pdf) && !it.link) {
+      var kind = isVideo ? "video" : "pdf";
+      fig.classList.add("play-tile--" + kind, "is-zoomable");
+      fig.tabIndex = 0;
+      fig.setAttribute("role", "button");
+      fig.setAttribute("aria-label", (isVideo ? "Play full video" : "Open PDF") + (it.alt ? ": " + it.alt : ""));
+      fig.addEventListener("click", function () {
+        openViewer(kind, path(isVideo ? it.src : it.pdf), it.caption || it.alt || "", fig, path(it.src));
+      });
+      fig.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fig.click(); }
+      });
+    }
+
     tile.ready = ready.then(function (r) {
-      fig.style.aspectRatio = String(r || 1);
-      return r;
+      var shape = (r || 1) * (crop ? crop.w / crop.h : 1);
+      fig.style.aspectRatio = String(shape);
+      return shape;
     });
     return tile;
+  }
+
+  // ---------- full video / PDF viewer ----------
+  var viewer = null;
+  function openViewer(kind, src, text, opener, picture) {
+    if (!viewer) {
+      viewer = document.createElement("dialog");
+      viewer.className = "lb play-vid";
+      viewer.innerHTML =
+        '<div class="lb__stage play-vid__stage"></div>' +
+        '<button class="lb__round lb__close" type="button" aria-label="Close">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
+        "</button>" +
+        '<div class="lb__bottom"><p class="lb__caption"></p>' +
+          '<a class="play-vid__open" target="_blank" rel="noopener">Open in a new tab</a></div>';
+      document.body.appendChild(viewer);
+      viewer.querySelector(".lb__close").addEventListener("click", function () { viewer.close(); });
+      viewer.querySelector(".play-vid__stage").addEventListener("click", function (e) {
+        if (e.target === e.currentTarget) viewer.close();   // click the dark area to close
+      });
+      viewer.addEventListener("close", function () {
+        var v = viewer.querySelector("video");
+        if (v) { v.pause(); v.removeAttribute("src"); v.load(); }
+        viewer.querySelector(".play-vid__stage").innerHTML = "";
+        document.documentElement.classList.remove("lb-open");
+        if (viewer._opener && document.contains(viewer._opener)) viewer._opener.focus({ preventScroll: true });
+      });
+    }
+    var stage = viewer.querySelector(".play-vid__stage");
+    var m;
+    if (kind === "pdf" && navigator.pdfViewerEnabled !== false) {
+      m = document.createElement("iframe");
+      m.className = "play-vid__pdf";
+      m.title = text || "PDF";
+      m.src = src;
+    } else if (kind === "pdf") {
+      // no built-in PDF viewer (e.g. some phones): show the whole page picture,
+      // with the PDF a tap away
+      m = document.createElement("img");
+      m.className = "play-vid__page";
+      m.alt = text || "";
+      m.src = picture;
+    } else {
+      m = document.createElement("video");
+      m.className = "play-vid__video";
+      m.controls = true;
+      m.playsInline = true;
+      m.src = src;
+    }
+    stage.innerHTML = "";
+    stage.appendChild(m);
+    viewer.setAttribute("aria-label", kind === "pdf" ? "PDF viewer" : "Video viewer");
+    viewer.querySelector(".lb__caption").textContent = text;
+    var open = viewer.querySelector(".play-vid__open");
+    open.href = src;
+    open.hidden = kind !== "pdf";
+    viewer._opener = opener;
+    document.documentElement.classList.add("lb-open");
+    viewer.showModal();
+    if (kind === "video") { var p = m.play(); if (p && p.catch) p.catch(function () {}); }
   }
 
   // Resolve with the piece's width ÷ height as soon as the browser knows

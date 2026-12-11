@@ -2,7 +2,35 @@
 
 Every case study uses the same page design (`case-study.html`). You only write the content.
 
-## Add a new case study
+## The editor (easiest)
+Open `case-study-editor.html` (in the Portfolio folder) in **Chrome, Edge or Arc**.
+1. Click **Choose the Portfolio folder** and allow the browser to edit it.
+   Next time a **Reopen** button skips the picking.
+2. Pick a case study at the top, or **+ New case study** (it starts from `_template`).
+3. Edit the page on the left. The live preview on the right is the real page, updated as you
+   type; click a section to jump the preview to it. Switch it to **Phone** to check small screens.
+   - **Overview:** title, description, details row, banner picture, picture under the overview,
+     and the side list's first link.
+   - **Sections:** side list label, heading, brighter divider, hide (draft), ↑ ↓ to reorder.
+   - **Content in a section:** text, a picture or video, side-by-side pictures, or a live embed.
+     Upload a picture, pick one already in the folder, or drop a file on the picture box.
+   - **Home page card:** its title and short description, up to 3 screens, tags, and the stamp
+     (your logo, another logo or a word in the middle, the top and bottom text, ink colour and
+     tilt; or your own stamp picture, or none). It has its own live preview, which can also
+     show the big card.
+4. **Save** (or ⌘S). New pictures are copied into the case study's folder with tidy names,
+   `content.js` is rewritten, and the previous version is kept as `content.backup.js`.
+
+Good to know:
+- Saving rewrites `content.js`, so notes you typed into it by hand aren't kept (the comment
+  box at the top is).
+- Picture decorations (the leaves around Rexolve's pictures) and the stamp's finer settings
+  (grain, ring thickness…) aren't in the editor. They're kept exactly as they are; change
+  them in `content.js`. The house stamp's defaults are at the top of `js/stamp.js`.
+- A new case study still needs adding to `case-studies/index.js` to get a home page card.
+- The editor isn't linked from the site, and saving only works on your computer.
+
+## Add a new case study (by hand)
 1. Duplicate the `_template` folder and rename it, e.g. `plant-app` (lowercase, dashes, no spaces).
 2. Drop your images and videos into that folder.
 3. Open `plant-app/content.js` and replace the text and image names.

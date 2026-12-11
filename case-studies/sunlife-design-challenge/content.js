@@ -15,33 +15,21 @@
    Your previous version is saved next to this file as content.original.js
    ========================================================= */
 
+// Edited with case-study-editor.html: saving there rewrites this file, so comments below this line aren't kept.
+
 caseStudy({
   title: "Rexolve: taking the chasing out of a disability claim",
-  // Full description, shown at the top of the case study page
-  description:
-    "Rexolve is a Sunlife companion for people on short-term disability. It shows what's holding up a claim, who owes it, and roughly when money may arrive, and it sends the follow-ups for you. I led a team of three non-designers through research and owned the final design, in 3 days.",
-
-  // The card on the home page. The title comes from above unless you add title: here.
+  description: "Rexolve is a Sunlife companion for people on short-term disability. It shows what's holding up a claim, who owes it, and roughly when money may arrive, and it sends the follow-ups for you. I led a team of three non-designers through research and owned the final design, in 3 days.",
   card: {
-    description:
-      "Leading three non-designers to design a short-term disability companion for Sunlife's uXperience Design Jam, in 3 days.",
+    description: "Leading three non-designers to design a short-term disability companion for Sunlife's uXperience Design Jam, in 3 days.",
     image: "images/card-dashboard.png",
     tags: ["UX Research", "Team Leadership", "Design Jam"],
-
-    stamp: {
-      logo: "",
-      top: "Design challenge",
-      bottom: "2026",
-    },
+    stamp: false,
   },
-
-  // Suggested export: three phones side by side — dashboard with
-  // "Your employer's form is missing", the voice question screen, and "When money may arrive"
   hero: {
     image: "images/hero.png",
     alt: "Rexolve screens: claim dashboard flagging a missing employer form, a voice-guided statement question, and an estimated payment window",
   },
-
   meta: [
     { label: "Event", value: "Sunlife uXperience Design Jam" },
     { label: "Timeline", value: "3 days (2026)" },
@@ -60,8 +48,6 @@ Don Carlo Nicholas`,
     },
     { label: "Tools", value: "FigJam, Figma, UX Research and Prototyping" },
   ],
-
-
   sections: [
     {
       nav: "TL;DR",
@@ -76,7 +62,7 @@ The result was a claims tracker that names what's missing and who owes it, a one
         },
         {
           title: "My Contribution",
-          text: `I planned the research, coached my teammates on UX methods, ran the synthesis, merged three concepts into one direction, and designed the final screens and design system.`,
+          text: "I planned the research, coached my teammates on UX methods, ran the synthesis, merged three concepts into one direction, and designed the final screens and design system.",
         },
         {
           image: "images/team-presentation.jpg",
@@ -85,18 +71,16 @@ The result was a claims tracker that names what's missing and who owes it, a one
         },
       ],
     },
-
     {
       nav: "Challenge",
       heading: "Sunlife's challenge to us",
       blocks: [
         {
           title: "The prompt",
-          text: `Design a Sunlife solution that **supports people navigating short-term or long-term disability**: understanding their benefits and next steps, coordinating care and support, protecting their financial and emotional well-being, and working towards a sustainable recovery or return to work.`,
+          text: "Design a Sunlife solution that **supports people navigating short-term or long-term disability**: understanding their benefits and next steps, coordinating care and support, protecting their financial and emotional well-being, and working towards a sustainable recovery or return to work.",
         },
       ],
     },
-
     {
       nav: false,
       heading: "Persona & Problem",
@@ -114,7 +98,7 @@ The brief pointed out that many people on claim go back to work before they're r
         },
         {
           title: "Where he's stuck",
-          text: `Daniel has sent his own statement. His insurer's portal now says "information pending", but it doesn't say what's missing or from whom: his employer, his clinic, or him. So he calls the clinic and HR during office hours, sits on hold, rereads the guide and searches online, which is all physically hard on his back and eats into time with his baby. His quote shows this frustration:`,
+          text: "Daniel has sent his own statement. His insurer's portal now says \"information pending\", but it doesn't say what's missing or from whom: his employer, his clinic, or him. So he calls the clinic and HR during office hours, sits on hold, rereads the guide and searches online, which is all physically hard on his back and eats into time with his baby. His quote shows this frustration:",
         },
         {
           image: "images/persona-quote.jpg",
@@ -126,7 +110,6 @@ The brief pointed out that many people on claim go back to work before they're r
         },
       ],
     },
-
     {
       nav: false,
       heading: "Initial Journey Map",
@@ -143,13 +126,12 @@ Our initial journey map maps Daniel's frustration from his injury to how he gets
         },
       ],
     },
-
     {
       nav: false,
       heading: "Research",
       blocks: [
         {
-          text: `My teammates had never done UX research before, so I set up a plan with a clear question for each method before anyone started. Halfway through, I revised it: our first plan was too broad, and the survey was the only way to test our biggest assumption, that people are asked for the same information again and again.`,
+          text: "My teammates had never done UX research before, so I set up a plan with a clear question for each method before anyone started. Halfway through, I revised it: our first plan was too broad, and the survey was the only way to test our biggest assumption, that people are asked for the same information again and again.",
         },
         {
           title: "What we did, and why",
@@ -171,38 +153,36 @@ Our initial journey map maps Daniel's frustration from his injury to how he gets
         },
       ],
     },
-
     {
       nav: "Insights",
       heading: "What we learned",
       blocks: [
         {
           title: "1. He can't see the state of his claim",
-          text: `Daniel's anxiety comes less from waiting than from not knowing. "Information pending" doesn't say what is missing or who owes it.`,
+          text: "Daniel's anxiety comes less from waiting than from not knowing. \"Information pending\" doesn't say what is missing or who owes it.",
         },
         {
           title: "2. The person least able to coordinate is the one expected to",
-          text: `Following up has become a second job for Daniel, on top of recovery and a newborn, and it's a job built around phone calls, office hours and sitting at a desk.`,
+          text: "Following up has become a second job for Daniel, on top of recovery and a newborn, and it's a job built around phone calls, office hours and sitting at a desk.",
         },
         {
           title: "3. Follow-ups mean retelling the same facts",
-          text: `**57%** of our survey respondents were asked for information they felt they had already given, and **half of them** gave the same information 3 to 5 times - which feels frustrating.`,
+          text: "**57%** of our survey respondents were asked for information they felt they had already given, and **half of them** gave the same information 3 to 5 times - which feels frustrating.",
         },
         {
           title: "4. Unclear requirements cause the first friction",
-          text: `Confusing forms were the top cause of delay in our survey. Daniel and most of our users had to fill that out while also pulling together the three statements (his, employer's and doctor's) without knowing what "complete" looks like.`,
+          text: "Confusing forms were the top cause of delay in our survey. Daniel and most of our users had to fill that out while also pulling together the three statements (his, employer's and doctor's) without knowing what \"complete\" looks like.",
         },
         {
           title: "5. Every unclear day feels like a financial risk",
-          text: `Payment depends on approval, plan terms and the waiting period. With a baby at home, every silent day feels like a risk.`,
+          text: "Payment depends on approval, plan terms and the waiting period. With a baby at home, every silent day feels like a risk.",
         },
         {
           title: "6. Trust is fragile",
-          text: `People want their medical details protected, real people they can reach, and honesty over polish. Anything that sounds like a promise and then falls through would do more damage than saying nothing.`,
+          text: "People want their medical details protected, real people they can reach, and honesty over polish. Anything that sounds like a promise and then falls through would do more damage than saying nothing.",
         },
       ],
     },
-
     {
       nav: "How might we",
       heading: "So,",
@@ -211,34 +191,44 @@ Our initial journey map maps Daniel's frustration from his injury to how he gets
           image: "images/how-might-we.png",
           alt: "How might we take the chasing off Daniel: so he knows what is needed of him, from whom, by when, and when money may arrive, in a way that fits his physical capabilities?",
           decor: [
-            { src: "images/decor/leaf-branch.png", left: 3.48, top: 16.7, width: 7.36, rotate: -24.94, flip: true },
+            {
+              src: "images/decor/leaf-branch.png",
+              left: 3.48,
+              top: 16.7,
+              width: 7.36,
+              rotate: -24.94,
+              flip: true,
+            },
             { src: "images/decor/grass.png", left: 95.4, top: 82.72, width: 9.2 },
           ],
         },
         {
           title: "Requirements we brainstormed against",
-          text: `Before we start ideating and sketching our solutions, we outlined the necessary requirements and constraints:`,
+          text: "Before we start ideating and sketching our solutions, we outlined the necessary requirements and constraints:",
         },
         {
           image: "images/constraints.png",
           alt: "Constraints: no more extra tasks for Daniel and his household; no medical diagnosis and details exposed; no promises or hard approval statements; we cannot judge if Daniel is getting that insurance, as it stays between Daniel's case manager and doctor.",
-          decor: [{ src: "images/decor/sprout.png", left: 5.9, top: 89.37, width: 7.8 }],
+          decor: [
+            { src: "images/decor/sprout.png", left: 5.9, top: 89.37, width: 7.8 },
+          ],
         },
         {
           image: "images/design-requirements.png",
           alt: "Key design requirements: effort of follow-up, repetition, clear requirements, clarity, completeness at the source, fit with his body, financial predictability, informed trust and sense of control.",
           caption: "Our design requirements, I had to ensure that it is also clear for my teammates so they feel guided on their ideation.",
-          decor: [{ src: "images/decor/grass.png", left: 95.93, top: 92.36, width: 7.32 }],
+          decor: [
+            { src: "images/decor/grass.png", left: 95.93, top: 92.36, width: 7.32 },
+          ],
         },
       ],
     },
-
     {
       nav: "Ideation",
       heading: "Three concepts, one direction",
       blocks: [
         {
-          text: `Each of us sketched a concept on our own, then I compared them against the requirements and merged the strongest parts. With no design background, my teammates came up with ideas I wouldn't have.`,
+          text: "Each of us sketched a concept on our own, then I compared them against the requirements and merged the strongest parts. With no design background, my teammates came up with ideas I wouldn't have.",
         },
         {
           title: "What I kept from each",
@@ -253,63 +243,92 @@ Our initial journey map maps Daniel's frustration from his injury to how he gets
         },
         {
           images: [
-            { src: "images/sketch-sunsica.jpg", alt: "Sunsica's sketches: a due-date line per party, file status tabs, a reminder button, a follow-up log and an on-call case manager" },
-            { src: "images/sketch-don.jpg", alt: "Don's sketches: voice input filling three forms, lock-screen status, a privacy receipt, a daily recap and Sunlife waiting on hold" },
-            { src: "images/sketch-alice.jpg", alt: "Alice's sketches: a payment calendar, a required-documents flow, scan-to-autofill and large buttons" },
+            {
+              src: "images/sketch-sunsica.jpg",
+              alt: "Sunsica's sketches: a due-date line per party, file status tabs, a reminder button, a follow-up log and an on-call case manager",
+            },
+            {
+              src: "images/sketch-don.jpg",
+              alt: "Don's sketches: voice input filling three forms, lock-screen status, a privacy receipt, a daily recap and Sunlife waiting on hold",
+            },
+            {
+              src: "images/sketch-alice.jpg",
+              alt: "Alice's sketches: a payment calendar, a required-documents flow, scan-to-autofill and large buttons",
+            },
           ],
           caption: "Sunsica's, Don's and Alice's concepts. I merged them against the 9 requirements.",
         },
       ],
     },
-
     {
       nav: "Solution",
       heading: "Rexolve",
       accent: "bright",
       blocks: [
         {
-          text: `Rexolve takes the chasing out of Daniel's hands. Each feature below comes from a research finding.`,
+          text: "Rexolve takes the chasing out of Daniel's hands. Each feature below comes from a research finding.",
         },
         {
           title: "1. A dashboard that names what's missing, and who owes it",
-          text: `*Findings 1 and 4.* Instead of "information pending", Daniel sees plain words: "Your employer's form is missing. Your insurer needs your job description and duties. We can ask your employer for you." A checklist tracks each piece (his statement, the clinic note, the job duties form, insurer review, decision) with the date it was sent or is due.`,
+          text: "*Findings 1 and 4.* Instead of \"information pending\", Daniel sees plain words: \"Your employer's form is missing. Your insurer needs your job description and duties. We can ask your employer for you.\" A checklist tracks each piece (his statement, the clinic note, the job duties form, insurer review, decision) with the date it was sent or is due.",
         },
         {
           images: [
-            { src: "images/dash-empty.png", alt: "Dashboard with no claim yet, offering voice support or talking to support" },
-            { src: "images/card-dashboard.png", alt: "Dashboard flagging that the employer's form is missing, with a Request employer's statement button" },
+            {
+              src: "images/dash-empty.png",
+              alt: "Dashboard with no claim yet, offering voice support or talking to support",
+            },
+            {
+              src: "images/card-dashboard.png",
+              alt: "Dashboard flagging that the employer's form is missing, with a Request employer's statement button",
+            },
           ],
           imageWidth: 259,
           caption: "From \"start your claim\" to \"here's exactly what's missing\", with one clear next step.",
         },
         {
           title: "2. One tap to request, and Sunlife follows up",
-          text: `*Findings 2 and 3.* Daniel sends a pre-written request to his employer in one tap, then the app tracks who has responded. Each party sees only what's still needed. His employer never sees anything medical.`,
+          text: "*Findings 2 and 3.* Daniel sends a pre-written request to his employer in one tap, then the app tracks who has responded. Each party sees only what's still needed. His employer never sees anything medical.",
         },
         {
           images: [
-            { src: "images/request-employer.png", alt: "Ready to send this request? Pre-written message to the employer" },
-            { src: "images/follow-up.png", alt: "Outstanding to follow up: clinic received, employer pending" },
+            {
+              src: "images/request-employer.png",
+              alt: "Ready to send this request? Pre-written message to the employer",
+            },
+            {
+              src: "images/follow-up.png",
+              alt: "Outstanding to follow up: clinic received, employer pending",
+            },
           ],
           imageWidth: 259,
           caption: "The follow-up becomes Rexolve's job instead of Daniel's.",
         },
         {
           title: "3. A statement he can give lying down",
-          text: `*Findings 2 and 4, and the back pain research.* Four short spoken questions replace a long form: when symptoms started, which parts of his job he can't do, other income, and when he expects to return. Progress saves automatically. Before he submits, the summary flags anything unclear, like a missing date, so it doesn't bounce back weeks later.`,
+          text: "*Findings 2 and 4, and the back pain research.* Four short spoken questions replace a long form: when symptoms started, which parts of his job he can't do, other income, and when he expects to return. Progress saves automatically. Before he submits, the summary flags anything unclear, like a missing date, so it doesn't bounce back weeks later.",
         },
         {
           images: [
-            { src: "images/privacy.png", alt: "Privacy comes first disclaimer: only you and your insurer can see your health details" },
-            { src: "images/voice-question.png", alt: "Question 2: Which parts of your job can't you do right now? with a listening indicator" },
-            { src: "images/summary-flag.png", alt: "Summary screen flagging a missing symptom start date to re-record" },
+            {
+              src: "images/privacy.png",
+              alt: "Privacy comes first disclaimer: only you and your insurer can see your health details",
+            },
+            {
+              src: "images/voice-question.png",
+              alt: "Question 2: Which parts of your job can't you do right now? with a listening indicator",
+            },
+            {
+              src: "images/summary-flag.png",
+              alt: "Summary screen flagging a missing symptom start date to re-record",
+            },
           ],
           imageWidth: 259,
           caption: "Privacy promise first, then one question per screen, then a check before submitting.",
         },
         {
           title: "4. An honest money window",
-          text: `*Finding 5.* "When money may arrive: between Oct 28 and Nov 5", labelled as an estimate based on the standard review, not a set date. It gives Daniel something to plan around without promising an outcome.`,
+          text: "*Finding 5.* \"When money may arrive: between Oct 28 and Nov 5\", labelled as an estimate based on the standard review, not a set date. It gives Daniel something to plan around without promising an outcome.",
         },
         {
           image: "images/money.png",
@@ -319,7 +338,6 @@ Our initial journey map maps Daniel's frustration from his injury to how he gets
         },
       ],
     },
-
     {
       nav: "Design process",
       heading: "From sketches to screens",
@@ -338,13 +356,12 @@ Our initial journey map maps Daniel's frustration from his injury to how he gets
         },
       ],
     },
-
     {
       nav: "Next steps",
       heading: "What I'd do next",
       blocks: [
         {
-          text: `We had 3 days, so Rexolve hasn't been tested with real claimants yet. Here's how I'd measure it, using Google's HEART framework:`,
+          text: "We had 3 days, so Rexolve hasn't been tested with real claimants yet. Here's how I'd measure it, using Google's HEART framework:",
         },
         {
           text: `- **Task success:** can people say what's missing, who owes it, and roughly when money may arrive, within 10 seconds of opening the dashboard?
@@ -354,34 +371,39 @@ Our initial journey map maps Daniel's frustration from his injury to how he gets
 - **Happiness:** a short confidence check, "I know what happens next", after each status change.`,
         },
         {
-          text: `I'd also test with people who have mobility limits, check the voice flow against accessibility guidelines, and work through with Sunlife what an employer is legally allowed to see about a missing form.`,
+          text: "I'd also test with people who have mobility limits, check the voice flow against accessibility guidelines, and work through with Sunlife what an employer is legally allowed to see about a missing form.",
         },
       ],
     },
-
     {
       nav: "Reflection",
       heading: "Reflection",
       blocks: [
         {
-          text: `This was the fastest design challenge I've done, and the first time I led a team filled with non-designers so things felt new. Some of my lessons are:`,
+          text: "This was the fastest design challenge I've done, and the first time I led a team filled with non-designers so things felt new. Some of my lessons are:",
         },
         {
           title: "Non-designers see what designers miss",
-          text: `My teammates brought knowledge I didn't have, about privacy rules, how claims really move between HR and doctors, and what a back injury does to a normal day. Some of our most important requirements came from them and they helped speed up the research process.`,
+          text: "My teammates brought knowledge I didn't have, about privacy rules, how claims really move between HR and doctors, and what a back injury does to a normal day. Some of our most important requirements came from them and they helped speed up the research process.",
         },
         {
           title: "Leading means designing for your team too",
-          text: `As the only designer, I closed the knowledge gap with prep work: a research plan with a reason for each step, a survey script, and short explanations of methods like affinity mapping. That let everyone contribute to research and ideation, instead of waiting for me.`,
+          text: "As the only designer, I closed the knowledge gap with prep work: a research plan with a reason for each step, a survey script, and short explanations of methods like affinity mapping. That let everyone contribute to research and ideation, instead of waiting for me.",
         },
         {
           title: "Honest beats reassuring",
-          text: `My biggest lesson is about tone. It's tempting to comfort someone who's stressed, but promising what Sunlife can't guarantee would break the trust the whole product depends on. Being clear about what we know and don't know turned out to be the most reassuring thing we could offer.`,
+          text: "My biggest lesson is about tone. It's tempting to comfort someone who's stressed, but promising what Sunlife can't guarantee would break the trust the whole product depends on. Being clear about what we know and don't know turned out to be the most reassuring thing we could offer.",
         },
         {
           images: [
-            { src: "images/team-event.jpg", alt: "Our team of four standing in front of the uXperience Design Jam banner" },
-            { src: "images/team-collaboration.jpg", alt: "My teammates and me working on laptops around a table during the design jam" },
+            {
+              src: "images/team-event.jpg",
+              alt: "Our team of four standing in front of the uXperience Design Jam banner",
+            },
+            {
+              src: "images/team-collaboration.jpg",
+              alt: "My teammates and me working on laptops around a table during the design jam",
+            },
           ],
           caption: "More moments from the event.",
         },

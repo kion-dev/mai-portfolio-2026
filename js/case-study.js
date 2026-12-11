@@ -12,22 +12,52 @@
 
   var FOLDER = "case-studies/";
   var mount = document.getElementById("case-study");
-  var slug = new URLSearchParams(location.search).get("p") || "_template";
+  var params = new URLSearchParams(location.search);
+  var slug = params.get("p") || "_template";
+  var files = {};   // preview only: pictures picked in the editor but not saved yet
 
   if (!/^[\w-]+$/.test(slug)) return missing();
 
   var base = FOLDER + slug + "/";
 
-  // content.js calls caseStudy({...})
-  window.caseStudy = function (data) {
-    try { render(data); }
-    catch (e) { console.error(e); missing("Something in content.js couldn't be read — check the browser console."); }
-  };
+  // Live preview for case-study-editor.html: the editor sends the content
+  // instead of this page loading content.js, so you see changes before saving.
+  if (params.has("preview")) {
+    window.addEventListener("message", function (e) {
+      var m = e.data;
+      if (!m || m.type !== "cs-preview") return;
+      if (m.slug && /^[\w-]+$/.test(m.slug)) { slug = m.slug; base = FOLDER + slug + "/"; }
+      files = m.files || {};
+      var y = window.scrollY;
+      try { render(m.data || {}); }
+      catch (err) { console.error(err); missing("This content can't be shown: " + err.message); }
+      if (m.focus != null) {
+        var target = mount.querySelector('[data-i="' + m.focus + '"]');
+        if (target) target.scrollIntoView({ block: "start" });
+      } else {
+        window.scrollTo(0, y);
+      }
+    });
+    // links would leave the preview; only the side list's #links still work
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (a && a.getAttribute("href").charAt(0) !== "#") e.preventDefault();
+    }, true);
+    if (window.parent !== window) {
+      setTimeout(function () { window.parent.postMessage({ type: "cs-preview-ready" }, "*"); });
+    }
+  } else {
+    // content.js calls caseStudy({...})
+    window.caseStudy = function (data) {
+      try { render(data); }
+      catch (e) { console.error(e); missing("Something in content.js couldn't be read — check the browser console."); }
+    };
 
-  var s = document.createElement("script");
-  s.src = base + "content.js";
-  s.onerror = function () { missing(); };
-  document.body.appendChild(s);
+    var s = document.createElement("script");
+    s.src = base + "content.js";
+    s.onerror = function () { missing(); };
+    document.body.appendChild(s);
+  }
 
   /* ---------------- helpers ---------------- */
 
@@ -64,7 +94,8 @@
   }
 
   function src(path) {
-    return /^(https?:|data:|\/|\.\.\/)/.test(path) ? path : base + path;
+    if (files[path]) return files[path];
+    return /^(https?:|data:|blob:|\/|\.\.\/)/.test(path) ? path : base + path;
   }
 
   function slugify(str) {
@@ -170,13 +201,14 @@
     // Sections: hidden: true skips one (keeps it as a draft);
     // nav: false keeps it on the page but out of the side list.
     var used = { overview: true };
-    var sections = (d.sections || []).filter(function (sec) {
-      return sec && !sec.hidden;
-    }).map(function (sec) {
+    var sections = (d.sections || []).map(function (sec, i) {
+      return sec && !sec.hidden ? { i: i, sec: sec } : null;
+    }).filter(Boolean).map(function (o) {
+      var sec = o.sec;
       var id = slugify(sec.id || (typeof sec.nav === "string" && sec.nav) || sec.heading);
       while (used[id]) id += "-2";
       used[id] = true;
-      return { id: id, data: sec };
+      return { id: id, data: sec, i: o.i };
     });
 
     // Side list = Overview (unless overviewNav: false) + every section that wants a link
@@ -198,7 +230,7 @@
       : "";
 
     var overview =
-      '<section class="cs-section cs-overview" id="overview" aria-label="Overview">' +
+      '<section class="cs-section cs-overview" id="overview" aria-label="Overview" data-i="overview">' +
         '<div class="cs-overview__titles">' +
           '<h1 class="cs-title">' + inline(d.title) + "</h1>" +
           (d.description ? '<p class="cs-lede">' + inline(d.description) + "</p>" : "") +
@@ -211,7 +243,7 @@
       var sec = s.data;
       var heading = sec.heading === false ? "" : (sec.heading || (typeof sec.nav === "string" ? sec.nav : ""));
       return '<section class="cs-section' + (sec.accent === "bright" ? " cs-section--bright" : "") +
-        '" id="' + s.id + '"' + (heading ? ' aria-labelledby="' + s.id + '-h"' : "") + ">" +
+        '" id="' + s.id + '" data-i="' + s.i + '"' + (heading ? ' aria-labelledby="' + s.id + '-h"' : "") + ">" +
         (heading ? '<h2 class="cs-section__heading" id="' + s.id + '-h">' + inline(heading) + "</h2>" : "") +
         sectionBlocks(sec).map(block).join("") +
         "</section>";

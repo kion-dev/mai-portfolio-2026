@@ -2,3 +2,7 @@
 .rename-backups/
 
 _backup-full-size/
+
+# safety copies made by the editors
+content.backup.js
+content.original.js

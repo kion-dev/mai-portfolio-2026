@@ -275,7 +275,7 @@
 
   function resolvePath(path, folder) {
     if (!path) return "";
-    if (/^(https?:|data:|\/)/.test(path) || /^assets\//.test(path)) return path;
+    if (/^(https?:|data:|blob:|\/)/.test(path) || /^assets\//.test(path)) return path;
     return (folder || "") + path;
   }
 

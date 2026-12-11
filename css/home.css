@@ -136,7 +136,10 @@
   object-fit: cover;
   pointer-events: none;
 }
-.card__body { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+/* the body fills the rest of the card and the tags sit at its bottom, so tags line up
+   across a row however long each card's title and description are */
+.card__body { display: flex; flex-direction: column; gap: 16px; width: 100%; flex: 1 0 auto; }
+.card__body > .tags { margin-top: auto; }
 .card__text { display: flex; flex-direction: column; gap: 8px; width: 100%; }
 .card__title { font-size: 24px; font-weight: 500; }
 .card__desc { font-size: 16px; }

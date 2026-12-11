@@ -13,43 +13,35 @@
      (nav: false = not in the side list, hidden: true = draft, not shown)
    ========================================================= */
 
+// Edited with case-study-editor.html: saving there rewrites this file, so comments below this line aren't kept.
+
 caseStudy({
   title: "Nourish",
-  // Full description, shown at the top of the case study page
-  description:
-    "Finding a restaurant you can trust, with less effort and no fear. Nourish is an allergen-friendly restaurant app for people with food allergies and dietary restrictions. It began as Epice, a team class project with swipe-to-match restaurant discovery. I came back to it alone, talked to the people it was meant for, and rebuilt it around safety instead of social discovery.",
-
-  // The card on the home page. The title comes from above unless you add title: here.
-  // images: ["screen-1.png", "screen-2.png"] = 1–3 screens shown small on the dotted card ("image" for one); none = dots only; leave both out to use the hero image.
+  description: "Finding a restaurant you can trust, with less effort and no fear. Nourish is an allergen-friendly restaurant app for people with food allergies and dietary restrictions. It began as Epice, a team class project with swipe-to-match restaurant discovery. I came back to it alone, talked to the people it was meant for, and rebuilt it around safety instead of social discovery.",
   card: {
-    // Short description for the card ("" = use the full description above)
     description: "Redesigning food discovery for inclusivity and safety.",
-    // Screens shown small on the card's dotted backdrop (1–3)
     images: ["nourish-search.png", "nourish-allergies.png"],
     tags: ["UX Process", "Visual Design"],
-
-    // The rubber stamp on the cover. Leave it out for the house stamp,
-    // or change only what you need — the rest comes from js/stamp.js.
-    stamp: {
-      logo: "", // e.g. "logo.png" in this folder; "" = house logo
-      top: "Classwork", // text along the top
-      bottom: "2025", // text along the bottom
-    },
+    stamp: false,
   },
-
-  // Big image at the top. "" = empty placeholder.
   hero: {
     image: "hero.png",
     alt: "Nourish final screens: Discover, restaurant details, food diary and search",
   },
-
   meta: [
     { label: "Project Type", value: "Classwork, GBDA 306: Ethics and Values in Design" },
-    { label: "Timeline", value: "Original Epice: April 2023, team of 5\n\nRedesign: March 2025, 3 weeks, solo" },
-    { label: "Role", value: "Sole designer: UX designer, UX researcher, visual designer" },
-    { label: "Tools and Skills", value: "Figma, surveys, interviews, value-sensitive design, playtesting" },
-  ],
+    {
+      label: "Timeline",
+      value: `Original Epice: April 2023, team of 5
 
+Redesign: March 2025, 3 weeks, solo`,
+    },
+    { label: "Role", value: "Sole designer: UX designer, UX researcher, visual designer" },
+    {
+      label: "Tools and Skills",
+      value: "Figma, surveys, interviews, value-sensitive design, playtesting",
+    },
+  ],
   sections: [
     {
       nav: "The short version",
@@ -61,7 +53,6 @@ caseStudy({
         },
       ],
     },
-
     {
       nav: "The problem",
       heading: "The problem",
@@ -91,17 +82,16 @@ The tools people use to pick restaurants, like Google Maps and Yelp, rarely list
           caption: "Epice, the 2023 version. Allergies were one dropdown among many filters, and the diet list was a column of small checkboxes.",
         },
         {
-          text: `The app failed the users it was built for. That last point mattered most to me: an app designed for a specific group that never consults that group is guessing with their health.`,
+          text: "The app failed the users it was built for. That last point mattered most to me: an app designed for a specific group that never consults that group is guessing with their health.",
         },
       ],
     },
-
     {
       nav: "Research",
       heading: "Research",
       blocks: [
         {
-          text: `This time I started with people, not papers. I mapped who the app affects, guessed what each group values, then tested those guesses.`,
+          text: "This time I started with people, not papers. I mapped who the app affects, guessed what each group values, then tested those guesses.",
         },
         {
           title: "Where we started: the 2023 team research",
@@ -123,13 +113,12 @@ Those barriers were right, but we never checked them with the people living them
         },
       ],
     },
-
     {
       nav: "Secondary research",
       heading: "What the evidence says",
       blocks: [
         {
-          text: `Before talking to anyone, I reviewed public health studies and industry reports to check that the problem was real and to see where design could help. Each finding shaped a feature.`,
+          text: "Before talking to anyone, I reviewed public health studies and industry reports to check that the problem was real and to see where design could help. Each finding shaped a feature.",
         },
         {
           title: "Staff knowledge is unreliable",
@@ -190,7 +179,6 @@ No tool combined allergies and diets, restaurant safety signals, and a private r
         },
       ],
     },
-
     {
       nav: "Key insight",
       heading: "What people told me",
@@ -205,7 +193,7 @@ No tool combined allergies and diets, restaurant safety signals, and a private r
         },
         {
           title: "The key insight",
-          text: `People with restrictions are not looking for social validation. They want to try new places without being scared that a meal will make them sick. That meant Nourish had to set up a person's needs once, then quietly work around them every time after.`,
+          text: "People with restrictions are not looking for social validation. They want to try new places without being scared that a meal will make them sick. That meant Nourish had to set up a person's needs once, then quietly work around them every time after.",
         },
         {
           title: "Revising Cameron",
@@ -225,17 +213,16 @@ No tool combined allergies and diets, restaurant safety signals, and a private r
         },
         {
           title: "Journey to the Feast",
-          text: `Cameron's journey map showed the worst frustration in the **discovery** and **decision** phases, where the group debates options and Cameron has to check each one. Epice touched on discovery too, but the redesign makes it the core of the app. That shift is what turns Nourish into a tool for people with dietary needs, rather than another general food finder.`,
+          text: "Cameron's journey map showed the worst frustration in the **discovery** and **decision** phases, where the group debates options and Cameron has to check each one. Epice touched on discovery too, but the redesign makes it the core of the app. That shift is what turns Nourish into a tool for people with dietary needs, rather than another general food finder.",
         },
       ],
     },
-
     {
       nav: "Values",
       heading: "From values to requirements",
       blocks: [
         {
-          text: `I used value-sensitive design to turn what people told me into something I could build. Each value became design objectives, and each objective became concrete requirements: 27 in total, from a 3-step questionnaire to a high-contrast mode.`,
+          text: "I used value-sensitive design to turn what people told me into something I could build. Each value became design objectives, and each objective became concrete requirements: 27 in total, from a 3-step questionnaire to a high-contrast mode.",
         },
         {
           title: "Who Nourish affects",
@@ -272,7 +259,6 @@ Some values pulled against each other. Rather than pick a winner, I wrote a desi
         },
       ],
     },
-
     {
       nav: "Design process",
       heading: "Design process: from Epice to hi-fi",
@@ -292,14 +278,13 @@ Every step tied back to a goal: fewer choices per screen for decision fatigue, v
         },
       ],
     },
-
     {
       nav: "Solution",
       heading: "Key design decisions",
       accent: "bright",
       blocks: [
         {
-          text: `Each decision below traces back to a value from research. I also learned to say no: with 27 requirements on the table, I kept the ones that served safety and cut the rest.`,
+          text: "Each decision below traces back to a value from research. I also learned to say no: with 27 requirements on the table, I kept the ones that served safety and cut the rest.",
         },
         {
           title: "1. A visual allergy setup, done once",
@@ -309,8 +294,14 @@ Every step tied back to a goal: fewer choices per screen for decision fatigue, v
         },
         {
           images: [
-            { src: "epice-profile.png", alt: "Before: Epice edit profile screen with a checkbox list of diets" },
-            { src: "nourish-allergies.png", alt: "After: Nourish allergy questionnaire with large icon tiles" },
+            {
+              src: "epice-profile.png",
+              alt: "Before: Epice edit profile screen with a checkbox list of diets",
+            },
+            {
+              src: "nourish-allergies.png",
+              alt: "After: Nourish allergy questionnaire with large icon tiles",
+            },
           ],
           caption: "Before: Epice buried diets in a checkbox list on the profile page. After: large icon tiles, one tap each.",
         },
@@ -338,8 +329,14 @@ Every step tied back to a goal: fewer choices per screen for decision fatigue, v
         },
         {
           images: [
-            { src: "epice-filters.png", alt: "Before: Epice filters screen with sliders and dropdowns" },
-            { src: "nourish-search.png", alt: "After: Nourish search with recent searches and cuisine cards" },
+            {
+              src: "epice-filters.png",
+              alt: "Before: Epice filters screen with sliders and dropdowns",
+            },
+            {
+              src: "nourish-search.png",
+              alt: "After: Nourish search with recent searches and cuisine cards",
+            },
           ],
           caption: "Before: Epice asked for price, distance, diet, allergens, cuisine and dining style on every search. After: search starts from what you crave, and the Discover card (top of the page) leads with \"98% rated safe\" and a diet badge.",
         },
@@ -367,13 +364,12 @@ Every step tied back to a goal: fewer choices per screen for decision fatigue, v
         },
       ],
     },
-
     {
       nav: "Testing",
       heading: "Testing and iteration",
       blocks: [
         {
-          text: `I playtested the redesign with 5 people, 2 of whom have dietary restrictions, and brought it back to the same UX designer for a heuristic review. I watched how fast people finished onboarding, whether they recognized the safety labels, and how quickly they reached a useful result.`,
+          text: "I playtested the redesign with 5 people, 2 of whom have dietary restrictions, and brought it back to the same UX designer for a heuristic review. I watched how fast people finished onboarding, whether they recognized the safety labels, and how quickly they reached a useful result.",
         },
         {
           title: "What I heard → what I changed",
@@ -382,13 +378,12 @@ Every step tied back to a goal: fewer choices per screen for decision fatigue, v
         },
       ],
     },
-
     {
       nav: "Impact",
       heading: "Outcome and reflection",
       blocks: [
         {
-          text: `Nourish now does one job clearly: help people with restrictions eat out safely. Testers described it as safer, clearer and easier to use than Epice. This was a class project, so I have no launch metrics. If it shipped, I would track time to finish setup, time from opening the app to saving a restaurant, and how often safety alerts are dismissed versus acted on.`,
+          text: "Nourish now does one job clearly: help people with restrictions eat out safely. Testers described it as safer, clearer and easier to use than Epice. This was a class project, so I have no launch metrics. If it shipped, I would track time to finish setup, time from opening the app to saving a restaurant, and how often safety alerts are dismissed versus acted on.",
         },
         {
           title: "What I learned",
@@ -398,11 +393,10 @@ Every step tied back to a goal: fewer choices per screen for decision fatigue, v
         },
         {
           title: "What is still open",
-          text: `The hardest part was keeping discovery fun while putting safety first. Of all the values, happiness is the one I served least. Next, I would test with people who have severe allergies, run a larger study on whether "trusted by the community" ratings earn real trust, and get a professional accessibility audit.`,
+          text: "The hardest part was keeping discovery fun while putting safety first. Of all the values, happiness is the one I served least. Next, I would test with people who have severe allergies, run a larger study on whether \"trusted by the community\" ratings earn real trust, and get a professional accessibility audit.",
         },
       ],
     },
-
     {
       nav: "Sources",
       heading: "Sources",
