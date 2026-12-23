@@ -11,6 +11,7 @@ caseStudyList([
   "fish-tank",
   "sunlife-design-challenge",
   "nourish",
+  "wstore",
   // "plant-app",
   // "another-project",
 ]);
